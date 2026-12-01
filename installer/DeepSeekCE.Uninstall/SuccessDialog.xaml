@@ -30,7 +30,7 @@
 
     <Border Grid.Row="2" Margin="0,18,0,0" Padding="12,10" Background="#1F1F23" CornerRadius="8" VerticalAlignment="Top">
       <TextBlock x:Name="RepositoryText" Foreground="#8A8A92" FontSize="12" TextWrapping="Wrap"
-                 Text="仓库：https://github.com/ChenMoZhongChen/DeepseekCE" />
+                 Text="仓库：https://github.com/ChenMoZhongChen/deepseek-CE" />
     </Border>
 
     <Button Grid.Row="3" Content="确定" Width="100" HorizontalAlignment="Right"
