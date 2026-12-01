@@ -1,0 +1,2685 @@
+{
+  "MIT": [
+    {
+      "name": "@antfu/install-pkg",
+      "versions": [
+        "1.1.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@antfu+install-pkg@1.1.0\\node_modules\\@antfu/install-pkg"
+      ],
+      "license": "MIT",
+      "author": "Anthony Fu",
+      "homepage": "https://github.com/antfu/install-pkg#readme",
+      "description": "Install package programmatically."
+    },
+    {
+      "name": "@antfu/utils",
+      "versions": [
+        "8.1.1"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@antfu+utils@8.1.1\\node_modules\\@antfu/utils"
+      ],
+      "license": "MIT",
+      "author": "Anthony Fu",
+      "homepage": "https://github.com/antfu/utils#readme",
+      "description": "Opinionated collection of common JavaScript / TypeScript utils by @antfu"
+    },
+    {
+      "name": "@braintree/sanitize-url",
+      "versions": [
+        "7.1.2"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@braintree+sanitize-url@7.1.2\\node_modules\\@braintree/sanitize-url"
+      ],
+      "license": "MIT",
+      "author": "",
+      "homepage": "https://github.com/braintree/sanitize-url#readme",
+      "description": "A url sanitizer"
+    },
+    {
+      "name": "@iconify/types",
+      "versions": [
+        "2.0.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@iconify+types@2.0.0\\node_modules\\@iconify/types"
+      ],
+      "license": "MIT",
+      "author": "Vjacheslav Trushkin",
+      "homepage": "https://github.com/iconify/iconify",
+      "description": "Types for Iconify data"
+    },
+    {
+      "name": "@iconify/utils",
+      "versions": [
+        "2.3.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@iconify+utils@2.3.0\\node_modules\\@iconify/utils"
+      ],
+      "license": "MIT",
+      "author": "Vjacheslav Trushkin",
+      "homepage": "https://iconify.design/docs/libraries/utils/",
+      "description": "Common functions for working with Iconify icon sets used by various packages."
+    },
+    {
+      "name": "@mermaid-js/parser",
+      "versions": [
+        "0.6.3"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@mermaid-js+parser@0.6.3\\node_modules\\@mermaid-js/parser"
+      ],
+      "license": "MIT",
+      "author": "Yokozuna59",
+      "homepage": "https://github.com/mermaid-js/mermaid/tree/develop/packages/mermaid/parser/#readme",
+      "description": "MermaidJS parser"
+    },
+    {
+      "name": "@types/d3",
+      "versions": [
+        "7.4.3"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+d3@7.4.3\\node_modules\\@types/d3"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3",
+      "description": "TypeScript definitions for d3"
+    },
+    {
+      "name": "@types/d3-array",
+      "versions": [
+        "3.2.2"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+d3-array@3.2.2\\node_modules\\@types/d3-array"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-array",
+      "description": "TypeScript definitions for d3-array"
+    },
+    {
+      "name": "@types/d3-axis",
+      "versions": [
+        "3.0.6"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+d3-axis@3.0.6\\node_modules\\@types/d3-axis"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-axis",
+      "description": "TypeScript definitions for d3-axis"
+    },
+    {
+      "name": "@types/d3-brush",
+      "versions": [
+        "3.0.6"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+d3-brush@3.0.6\\node_modules\\@types/d3-brush"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-brush",
+      "description": "TypeScript definitions for d3-brush"
+    },
+    {
+      "name": "@types/d3-chord",
+      "versions": [
+        "3.0.6"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+d3-chord@3.0.6\\node_modules\\@types/d3-chord"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-chord",
+      "description": "TypeScript definitions for d3-chord"
+    },
+    {
+      "name": "@types/d3-color",
+      "versions": [
+        "3.1.3"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+d3-color@3.1.3\\node_modules\\@types/d3-color"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-color",
+      "description": "TypeScript definitions for d3-color"
+    },
+    {
+      "name": "@types/d3-contour",
+      "versions": [
+        "3.0.6"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+d3-contour@3.0.6\\node_modules\\@types/d3-contour"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-contour",
+      "description": "TypeScript definitions for d3-contour"
+    },
+    {
+      "name": "@types/d3-delaunay",
+      "versions": [
+        "6.0.4"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+d3-delaunay@6.0.4\\node_modules\\@types/d3-delaunay"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-delaunay",
+      "description": "TypeScript definitions for d3-delaunay"
+    },
+    {
+      "name": "@types/d3-dispatch",
+      "versions": [
+        "3.0.7"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+d3-dispatch@3.0.7\\node_modules\\@types/d3-dispatch"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-dispatch",
+      "description": "TypeScript definitions for d3-dispatch"
+    },
+    {
+      "name": "@types/d3-drag",
+      "versions": [
+        "3.0.7"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+d3-drag@3.0.7\\node_modules\\@types/d3-drag"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-drag",
+      "description": "TypeScript definitions for d3-drag"
+    },
+    {
+      "name": "@types/d3-dsv",
+      "versions": [
+        "3.0.7"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+d3-dsv@3.0.7\\node_modules\\@types/d3-dsv"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-dsv",
+      "description": "TypeScript definitions for d3-dsv"
+    },
+    {
+      "name": "@types/d3-ease",
+      "versions": [
+        "3.0.2"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+d3-ease@3.0.2\\node_modules\\@types/d3-ease"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-ease",
+      "description": "TypeScript definitions for d3-ease"
+    },
+    {
+      "name": "@types/d3-fetch",
+      "versions": [
+        "3.0.7"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+d3-fetch@3.0.7\\node_modules\\@types/d3-fetch"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-fetch",
+      "description": "TypeScript definitions for d3-fetch"
+    },
+    {
+      "name": "@types/d3-force",
+      "versions": [
+        "3.0.10"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+d3-force@3.0.10\\node_modules\\@types/d3-force"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-force",
+      "description": "TypeScript definitions for d3-force"
+    },
+    {
+      "name": "@types/d3-format",
+      "versions": [
+        "3.0.4"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+d3-format@3.0.4\\node_modules\\@types/d3-format"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-format",
+      "description": "TypeScript definitions for d3-format"
+    },
+    {
+      "name": "@types/d3-geo",
+      "versions": [
+        "3.1.1"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+d3-geo@3.1.1\\node_modules\\@types/d3-geo"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-geo",
+      "description": "TypeScript definitions for d3-geo"
+    },
+    {
+      "name": "@types/d3-hierarchy",
+      "versions": [
+        "3.1.7"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+d3-hierarchy@3.1.7\\node_modules\\@types/d3-hierarchy"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-hierarchy",
+      "description": "TypeScript definitions for d3-hierarchy"
+    },
+    {
+      "name": "@types/d3-interpolate",
+      "versions": [
+        "3.0.4"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+d3-interpolate@3.0.4\\node_modules\\@types/d3-interpolate"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-interpolate",
+      "description": "TypeScript definitions for d3-interpolate"
+    },
+    {
+      "name": "@types/d3-path",
+      "versions": [
+        "3.1.1"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+d3-path@3.1.1\\node_modules\\@types/d3-path"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-path",
+      "description": "TypeScript definitions for d3-path"
+    },
+    {
+      "name": "@types/d3-polygon",
+      "versions": [
+        "3.0.2"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+d3-polygon@3.0.2\\node_modules\\@types/d3-polygon"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-polygon",
+      "description": "TypeScript definitions for d3-polygon"
+    },
+    {
+      "name": "@types/d3-quadtree",
+      "versions": [
+        "3.0.6"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+d3-quadtree@3.0.6\\node_modules\\@types/d3-quadtree"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-quadtree",
+      "description": "TypeScript definitions for d3-quadtree"
+    },
+    {
+      "name": "@types/d3-random",
+      "versions": [
+        "3.0.4"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+d3-random@3.0.4\\node_modules\\@types/d3-random"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-random",
+      "description": "TypeScript definitions for d3-random"
+    },
+    {
+      "name": "@types/d3-scale",
+      "versions": [
+        "4.0.9"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+d3-scale@4.0.9\\node_modules\\@types/d3-scale"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-scale",
+      "description": "TypeScript definitions for d3-scale"
+    },
+    {
+      "name": "@types/d3-scale-chromatic",
+      "versions": [
+        "3.1.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+d3-scale-chromatic@3.1.0\\node_modules\\@types/d3-scale-chromatic"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-scale-chromatic",
+      "description": "TypeScript definitions for d3-scale-chromatic"
+    },
+    {
+      "name": "@types/d3-selection",
+      "versions": [
+        "3.0.12"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+d3-selection@3.0.12\\node_modules\\@types/d3-selection"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-selection",
+      "description": "TypeScript definitions for d3-selection"
+    },
+    {
+      "name": "@types/d3-shape",
+      "versions": [
+        "3.2.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+d3-shape@3.2.0\\node_modules\\@types/d3-shape"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-shape",
+      "description": "TypeScript definitions for d3-shape"
+    },
+    {
+      "name": "@types/d3-time",
+      "versions": [
+        "3.0.4"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+d3-time@3.0.4\\node_modules\\@types/d3-time"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-time",
+      "description": "TypeScript definitions for d3-time"
+    },
+    {
+      "name": "@types/d3-time-format",
+      "versions": [
+        "4.0.3"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+d3-time-format@4.0.3\\node_modules\\@types/d3-time-format"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-time-format",
+      "description": "TypeScript definitions for d3-time-format"
+    },
+    {
+      "name": "@types/d3-timer",
+      "versions": [
+        "3.0.2"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+d3-timer@3.0.2\\node_modules\\@types/d3-timer"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-timer",
+      "description": "TypeScript definitions for d3-timer"
+    },
+    {
+      "name": "@types/d3-transition",
+      "versions": [
+        "3.0.9"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+d3-transition@3.0.9\\node_modules\\@types/d3-transition"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-transition",
+      "description": "TypeScript definitions for d3-transition"
+    },
+    {
+      "name": "@types/d3-zoom",
+      "versions": [
+        "3.0.9"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+d3-zoom@3.0.9\\node_modules\\@types/d3-zoom"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-zoom",
+      "description": "TypeScript definitions for d3-zoom"
+    },
+    {
+      "name": "@types/debug",
+      "versions": [
+        "4.1.13"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+debug@4.1.13\\node_modules\\@types/debug"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/debug",
+      "description": "TypeScript definitions for debug"
+    },
+    {
+      "name": "@types/geojson",
+      "versions": [
+        "7946.0.16"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+geojson@7946.0.16\\node_modules\\@types/geojson"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/geojson",
+      "description": "TypeScript definitions for geojson"
+    },
+    {
+      "name": "@types/hast",
+      "versions": [
+        "3.0.5"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+hast@3.0.5\\node_modules\\@types/hast"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/hast",
+      "description": "TypeScript definitions for hast"
+    },
+    {
+      "name": "@types/katex",
+      "versions": [
+        "0.16.8"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+katex@0.16.8\\node_modules\\@types/katex"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/katex",
+      "description": "TypeScript definitions for katex"
+    },
+    {
+      "name": "@types/mdast",
+      "versions": [
+        "4.0.4"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+mdast@4.0.4\\node_modules\\@types/mdast"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/mdast",
+      "description": "TypeScript definitions for mdast"
+    },
+    {
+      "name": "@types/ms",
+      "versions": [
+        "2.1.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+ms@2.1.0\\node_modules\\@types/ms"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/ms",
+      "description": "TypeScript definitions for ms"
+    },
+    {
+      "name": "@types/prismjs",
+      "versions": [
+        "1.26.6"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+prismjs@1.26.6\\node_modules\\@types/prismjs"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/prismjs",
+      "description": "TypeScript definitions for prismjs"
+    },
+    {
+      "name": "@types/prop-types",
+      "versions": [
+        "15.7.15"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+prop-types@15.7.15\\node_modules\\@types/prop-types"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/prop-types",
+      "description": "TypeScript definitions for prop-types"
+    },
+    {
+      "name": "@types/react",
+      "versions": [
+        "18.3.31"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+react@18.3.31\\node_modules\\@types/react"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react",
+      "description": "TypeScript definitions for react"
+    },
+    {
+      "name": "@types/react-dom",
+      "versions": [
+        "18.3.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+react-dom@18.3.0\\node_modules\\@types/react-dom"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react-dom",
+      "description": "TypeScript definitions for react-dom"
+    },
+    {
+      "name": "@types/trusted-types",
+      "versions": [
+        "2.0.7"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+trusted-types@2.0.7\\node_modules\\@types/trusted-types"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/trusted-types",
+      "description": "TypeScript definitions for trusted-types"
+    },
+    {
+      "name": "@types/unist",
+      "versions": [
+        "3.0.3"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@types+unist@3.0.3\\node_modules\\@types/unist"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/unist",
+      "description": "TypeScript definitions for unist"
+    },
+    {
+      "name": "acorn",
+      "versions": [
+        "8.19.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\acorn@8.19.0\\node_modules\\acorn"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/acornjs/acorn",
+      "description": "ECMAScript parser"
+    },
+    {
+      "name": "ccount",
+      "versions": [
+        "2.0.1"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\ccount@2.0.1\\node_modules\\ccount"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/wooorm/ccount#readme",
+      "description": "Count how often a character (or substring) is used in a string"
+    },
+    {
+      "name": "character-entities",
+      "versions": [
+        "2.0.2"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\character-entities@2.0.2\\node_modules\\character-entities"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/wooorm/character-entities#readme",
+      "description": "Map of named character references"
+    },
+    {
+      "name": "chevrotain-allstar",
+      "versions": [
+        "0.3.1"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\chevrotain-allstar@0.3.1_chevrotain@11.0.3\\node_modules\\chevrotain-allstar"
+      ],
+      "license": "MIT",
+      "author": "TypeFox",
+      "homepage": "https://github.com/langium/chevrotain-allstar#readme",
+      "description": "LL(*) lookahead strategy for the Chevrotain parser library"
+    },
+    {
+      "name": "clsx",
+      "versions": [
+        "2.1.1"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\clsx@2.1.1\\node_modules\\clsx"
+      ],
+      "license": "MIT",
+      "author": "Luke Edwards",
+      "homepage": "https://github.com/lukeed/clsx#readme",
+      "description": "A tiny (239B) utility for constructing className strings conditionally."
+    },
+    {
+      "name": "commander",
+      "versions": [
+        "7.2.0",
+        "8.3.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\commander@7.2.0\\node_modules\\commander",
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\commander@8.3.0\\node_modules\\commander"
+      ],
+      "license": "MIT",
+      "author": "TJ Holowaychuk",
+      "homepage": "https://github.com/tj/commander.js#readme",
+      "description": "the complete solution for node.js command-line programs"
+    },
+    {
+      "name": "confbox",
+      "versions": [
+        "0.1.8",
+        "0.3.2"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\confbox@0.1.8\\node_modules\\confbox",
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\confbox@0.3.2\\node_modules\\confbox"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/unjs/confbox#readme",
+      "description": "Compact YAML, TOML, JSONC, JSON5 and INI parser and serializer"
+    },
+    {
+      "name": "cose-base",
+      "versions": [
+        "1.0.3",
+        "2.2.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\cose-base@1.0.3\\node_modules\\cose-base",
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\cose-base@2.2.0\\node_modules\\cose-base"
+      ],
+      "license": "MIT",
+      "author": "",
+      "homepage": "https://github.com/iVis-at-Bilkent/cose-base#readme",
+      "description": "Core module for compound spring embedder based layout styles"
+    },
+    {
+      "name": "csstype",
+      "versions": [
+        "3.2.3"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\csstype@3.2.3\\node_modules\\csstype"
+      ],
+      "license": "MIT",
+      "author": "Fredrik Nicol",
+      "homepage": "https://github.com/frenic/csstype#readme",
+      "description": "Strict TypeScript and Flow types for style based on MDN data"
+    },
+    {
+      "name": "cytoscape",
+      "versions": [
+        "3.34.4"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\cytoscape@3.34.4\\node_modules\\cytoscape"
+      ],
+      "license": "MIT",
+      "homepage": "http://js.cytoscape.org",
+      "description": "Graph theory (a.k.a. network) library for analysis and visualisation"
+    },
+    {
+      "name": "cytoscape-cose-bilkent",
+      "versions": [
+        "4.1.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\cytoscape-cose-bilkent@4.1.0_cytoscape@3.34.4\\node_modules\\cytoscape-cose-bilkent"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/cytoscape/cytoscape.js-cose-bilkent",
+      "description": "The CoSE layout for Cytoscape.js by Bilkent with enhanced compound node placement"
+    },
+    {
+      "name": "cytoscape-fcose",
+      "versions": [
+        "2.2.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\cytoscape-fcose@2.2.0_cytoscape@3.34.4\\node_modules\\cytoscape-fcose"
+      ],
+      "license": "MIT",
+      "author": "iVis-at-Bilkent",
+      "homepage": "https://github.com/iVis-at-Bilkent/cytoscape.js-fcose",
+      "description": "The fCoSE layout for Cytoscape.js by Bilkent with fast compound node placement"
+    },
+    {
+      "name": "dagre-d3-es",
+      "versions": [
+        "7.0.11"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\dagre-d3-es@7.0.11\\node_modules\\dagre-d3-es"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/tbo47/dagre-es#readme",
+      "description": ""
+    },
+    {
+      "name": "dayjs",
+      "versions": [
+        "1.11.23"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\dayjs@1.11.23\\node_modules\\dayjs"
+      ],
+      "license": "MIT",
+      "author": "iamkun",
+      "homepage": "https://day.js.org",
+      "description": "2KB immutable date time library alternative to Moment.js with the same modern API "
+    },
+    {
+      "name": "debug",
+      "versions": [
+        "4.4.3"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\debug@4.4.3\\node_modules\\debug"
+      ],
+      "license": "MIT",
+      "author": "Josh Junon",
+      "homepage": "https://github.com/debug-js/debug#readme",
+      "description": "Lightweight debugging utility for Node.js and the browser"
+    },
+    {
+      "name": "decode-named-character-reference",
+      "versions": [
+        "1.3.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\decode-named-character-reference@1.3.0\\node_modules\\decode-named-character-reference"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/wooorm/decode-named-character-reference#readme",
+      "description": "Decode named character references"
+    },
+    {
+      "name": "dequal",
+      "versions": [
+        "2.0.3"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\dequal@2.0.3\\node_modules\\dequal"
+      ],
+      "license": "MIT",
+      "author": "Luke Edwards",
+      "homepage": "https://github.com/lukeed/dequal#readme",
+      "description": "A tiny (304B to 489B) utility for check for deep equality"
+    },
+    {
+      "name": "devlop",
+      "versions": [
+        "1.1.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\devlop@1.1.0\\node_modules\\devlop"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/wooorm/devlop#readme",
+      "description": "Do things in development and nothing otherwise"
+    },
+    {
+      "name": "escape-string-regexp",
+      "versions": [
+        "5.0.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\escape-string-regexp@5.0.0\\node_modules\\escape-string-regexp"
+      ],
+      "license": "MIT",
+      "author": "Sindre Sorhus",
+      "homepage": "https://github.com/sindresorhus/escape-string-regexp#readme",
+      "description": "Escape RegExp special characters"
+    },
+    {
+      "name": "exsolve",
+      "versions": [
+        "1.2.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\exsolve@1.2.0\\node_modules\\exsolve"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/unjs/exsolve#readme",
+      "description": "Module resolution utilities based on Node.js upstream implementation."
+    },
+    {
+      "name": "fflate",
+      "versions": [
+        "0.8.3"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\fflate@0.8.3\\node_modules\\fflate"
+      ],
+      "license": "MIT",
+      "author": "Arjun Barrett",
+      "homepage": "https://101arrowz.github.io/fflate",
+      "description": "High performance (de)compression in an 8kB package"
+    },
+    {
+      "name": "globals",
+      "versions": [
+        "15.15.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\globals@15.15.0\\node_modules\\globals"
+      ],
+      "license": "MIT",
+      "author": "Sindre Sorhus",
+      "homepage": "https://github.com/sindresorhus/globals#readme",
+      "description": "Global identifiers from different JavaScript environments"
+    },
+    {
+      "name": "hachure-fill",
+      "versions": [
+        "0.5.2"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\hachure-fill@0.5.2\\node_modules\\hachure-fill"
+      ],
+      "license": "MIT",
+      "author": "Preet Shihn",
+      "homepage": "https://github.com/pshihn/hachure-fill#readme",
+      "description": "Fill a polygon with lines "
+    },
+    {
+      "name": "iconv-lite",
+      "versions": [
+        "0.6.3"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\iconv-lite@0.6.3\\node_modules\\iconv-lite"
+      ],
+      "license": "MIT",
+      "author": "Alexander Shtuchkin",
+      "homepage": "https://github.com/ashtuchkin/iconv-lite",
+      "description": "Convert character encodings in pure javascript."
+    },
+    {
+      "name": "js-tokens",
+      "versions": [
+        "3.0.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\js-tokens@3.0.0\\node_modules\\js-tokens"
+      ],
+      "license": "MIT",
+      "author": "Simon Lydell",
+      "homepage": "https://github.com/lydell/js-tokens#readme",
+      "description": "A regex that tokenizes JavaScript."
+    },
+    {
+      "name": "katex",
+      "versions": [
+        "0.16.22",
+        "0.16.47"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\katex@0.16.22\\node_modules\\katex",
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\katex@0.16.47\\node_modules\\katex"
+      ],
+      "license": "MIT",
+      "homepage": "https://katex.org",
+      "description": "Fast math typesetting for the web."
+    },
+    {
+      "name": "khroma",
+      "versions": [
+        "2.1.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\khroma@2.1.0\\node_modules\\khroma"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/fabiospampinato/khroma#readme",
+      "description": "A collection of functions for manipulating CSS colors, inspired by SASS."
+    },
+    {
+      "name": "kolorist",
+      "versions": [
+        "1.8.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\kolorist@1.8.0\\node_modules\\kolorist"
+      ],
+      "license": "MIT",
+      "author": "Marvin Hagemeister",
+      "homepage": "https://github.com/marvinhagemeister/kolorist#readme",
+      "description": "A tiny utility to colorize stdin/stdout"
+    },
+    {
+      "name": "langium",
+      "versions": [
+        "3.3.1"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\langium@3.3.1\\node_modules\\langium"
+      ],
+      "license": "MIT",
+      "author": "TypeFox",
+      "homepage": "https://langium.org",
+      "description": "A language engineering tool for the Language Server Protocol"
+    },
+    {
+      "name": "layout-base",
+      "versions": [
+        "1.0.2",
+        "2.0.1"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\layout-base@1.0.2\\node_modules\\layout-base",
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\layout-base@2.0.1\\node_modules\\layout-base"
+      ],
+      "license": "MIT",
+      "author": "",
+      "homepage": "https://github.com/iVis-at-Bilkent/layout-base#readme",
+      "description": "Basic layout model and some utilities for Cytoscape.js layout extensions"
+    },
+    {
+      "name": "local-pkg",
+      "versions": [
+        "1.2.1"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\local-pkg@1.2.1\\node_modules\\local-pkg"
+      ],
+      "license": "MIT",
+      "author": "Anthony Fu",
+      "homepage": "https://github.com/antfu-collective/local-pkg#readme",
+      "description": "Get information on local packages."
+    },
+    {
+      "name": "lodash-es",
+      "versions": [
+        "4.17.21",
+        "4.18.1"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\lodash-es@4.17.21\\node_modules\\lodash-es",
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\lodash-es@4.18.1\\node_modules\\lodash-es"
+      ],
+      "license": "MIT",
+      "author": "John-David Dalton",
+      "homepage": "https://lodash.com/custom-builds",
+      "description": "Lodash exported as ES modules."
+    },
+    {
+      "name": "longest-streak",
+      "versions": [
+        "3.1.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\longest-streak@3.1.0\\node_modules\\longest-streak"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/wooorm/longest-streak#readme",
+      "description": "Count the longest repeating streak of a substring"
+    },
+    {
+      "name": "loose-envify",
+      "versions": [
+        "1.4.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\loose-envify@1.4.0\\node_modules\\loose-envify"
+      ],
+      "license": "MIT",
+      "author": "Andres Suarez",
+      "homepage": "https://github.com/zertosh/loose-envify",
+      "description": "Fast (and loose) selective `process.env` replacer using js-tokens instead of an AST"
+    },
+    {
+      "name": "markdown-table",
+      "versions": [
+        "3.1.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\markdown-table@3.1.0\\node_modules\\markdown-table"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/wooorm/markdown-table#readme",
+      "description": "Generate a markdown (GFM) table"
+    },
+    {
+      "name": "marked",
+      "versions": [
+        "16.4.2"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\marked@16.4.2\\node_modules\\marked"
+      ],
+      "license": "MIT",
+      "author": "Christopher Jeffrey",
+      "homepage": "https://marked.js.org",
+      "description": "A markdown parser built for speed"
+    },
+    {
+      "name": "mdast-util-find-and-replace",
+      "versions": [
+        "3.0.2",
+        "3.0.4"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\mdast-util-find-and-replace@3.0.2\\node_modules\\mdast-util-find-and-replace",
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\mdast-util-find-and-replace@3.0.4\\node_modules\\mdast-util-find-and-replace"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/syntax-tree/mdast-util-find-and-replace#readme",
+      "description": "mdast utility to find and replace text in a tree"
+    },
+    {
+      "name": "mdast-util-from-markdown",
+      "versions": [
+        "2.0.3"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\mdast-util-from-markdown@2.0.3\\node_modules\\mdast-util-from-markdown"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/syntax-tree/mdast-util-from-markdown#readme",
+      "description": "mdast utility to parse markdown"
+    },
+    {
+      "name": "mdast-util-gfm",
+      "versions": [
+        "3.1.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\mdast-util-gfm@3.1.0\\node_modules\\mdast-util-gfm"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/syntax-tree/mdast-util-gfm#readme",
+      "description": "mdast extension to parse and serialize GFM (GitHub Flavored Markdown)"
+    },
+    {
+      "name": "mdast-util-gfm-autolink-literal",
+      "versions": [
+        "2.0.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\mdast-util-gfm-autolink-literal@2.0.0\\node_modules\\mdast-util-gfm-autolink-literal"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/syntax-tree/mdast-util-gfm-autolink-literal#readme",
+      "description": "mdast extension to parse and serialize GFM autolink literals"
+    },
+    {
+      "name": "mdast-util-gfm-footnote",
+      "versions": [
+        "2.1.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\mdast-util-gfm-footnote@2.1.0\\node_modules\\mdast-util-gfm-footnote"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/syntax-tree/mdast-util-gfm-footnote#readme",
+      "description": "mdast extension to parse and serialize GFM footnotes"
+    },
+    {
+      "name": "mdast-util-gfm-strikethrough",
+      "versions": [
+        "2.0.1"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\mdast-util-gfm-strikethrough@2.0.1\\node_modules\\mdast-util-gfm-strikethrough"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/syntax-tree/mdast-util-gfm-strikethrough#readme",
+      "description": "mdast extension to parse and serialize GFM strikethrough"
+    },
+    {
+      "name": "mdast-util-gfm-table",
+      "versions": [
+        "2.0.1"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\mdast-util-gfm-table@2.0.1\\node_modules\\mdast-util-gfm-table"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/syntax-tree/mdast-util-gfm-table#readme",
+      "description": "mdast extension to parse and serialize GFM tables"
+    },
+    {
+      "name": "mdast-util-gfm-task-list-item",
+      "versions": [
+        "2.0.1"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\mdast-util-gfm-task-list-item@2.0.1\\node_modules\\mdast-util-gfm-task-list-item"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/syntax-tree/mdast-util-gfm-task-list-item#readme",
+      "description": "mdast extension to parse and serialize GFM task list items"
+    },
+    {
+      "name": "mdast-util-math",
+      "versions": [
+        "3.0.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\mdast-util-math@3.0.0\\node_modules\\mdast-util-math"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/syntax-tree/mdast-util-math#readme",
+      "description": "mdast extension to parse and serialize math"
+    },
+    {
+      "name": "mdast-util-phrasing",
+      "versions": [
+        "4.1.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\mdast-util-phrasing@4.1.0\\node_modules\\mdast-util-phrasing"
+      ],
+      "license": "MIT",
+      "author": "Victor Felder",
+      "homepage": "https://github.com/syntax-tree/mdast-util-phrasing#readme",
+      "description": "mdast utility to check if a node is phrasing content"
+    },
+    {
+      "name": "mdast-util-to-markdown",
+      "versions": [
+        "2.2.3"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\mdast-util-to-markdown@2.2.3\\node_modules\\mdast-util-to-markdown"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/syntax-tree/mdast-util-to-markdown#readme",
+      "description": "mdast utility to serialize markdown"
+    },
+    {
+      "name": "mdast-util-to-string",
+      "versions": [
+        "4.0.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\mdast-util-to-string@4.0.0\\node_modules\\mdast-util-to-string"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/syntax-tree/mdast-util-to-string#readme",
+      "description": "mdast utility to get the plain text content of a node"
+    },
+    {
+      "name": "mermaid",
+      "versions": [
+        "11.10.1"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\mermaid@11.10.1\\node_modules\\mermaid"
+      ],
+      "license": "MIT",
+      "author": "Knut Sveidqvist",
+      "homepage": "https://github.com/mermaid-js/mermaid#readme",
+      "description": "Markdown-ish syntax for generating flowcharts, mindmaps, sequence diagrams, class diagrams, gantt charts, git graphs and more."
+    },
+    {
+      "name": "micromark",
+      "versions": [
+        "4.0.3"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\micromark@4.0.3\\node_modules\\micromark"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/micromark/micromark/tree/main#readme",
+      "description": "small commonmark compliant markdown parser with positional info and concrete tokens"
+    },
+    {
+      "name": "micromark-core-commonmark",
+      "versions": [
+        "2.0.3"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\micromark-core-commonmark@2.0.3\\node_modules\\micromark-core-commonmark"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/micromark/micromark/tree/main#readme",
+      "description": "The CommonMark markdown constructs"
+    },
+    {
+      "name": "micromark-extension-gfm",
+      "versions": [
+        "3.0.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\micromark-extension-gfm@3.0.0\\node_modules\\micromark-extension-gfm"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/micromark/micromark-extension-gfm#readme",
+      "description": "micromark extension to support GFM (GitHub Flavored Markdown)"
+    },
+    {
+      "name": "micromark-extension-gfm-autolink-literal",
+      "versions": [
+        "2.1.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\micromark-extension-gfm-autolink-literal@2.1.0\\node_modules\\micromark-extension-gfm-autolink-literal"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/micromark/micromark-extension-gfm-autolink-literal#readme",
+      "description": "micromark extension to support GFM autolink literals"
+    },
+    {
+      "name": "micromark-extension-gfm-footnote",
+      "versions": [
+        "2.1.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\micromark-extension-gfm-footnote@2.1.0\\node_modules\\micromark-extension-gfm-footnote"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/micromark/micromark-extension-gfm-footnote#readme",
+      "description": "micromark extension to support GFM footnotes"
+    },
+    {
+      "name": "micromark-extension-gfm-strikethrough",
+      "versions": [
+        "2.1.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\micromark-extension-gfm-strikethrough@2.1.0\\node_modules\\micromark-extension-gfm-strikethrough"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/micromark/micromark-extension-gfm-strikethrough#readme",
+      "description": "micromark extension to support GFM strikethrough"
+    },
+    {
+      "name": "micromark-extension-gfm-table",
+      "versions": [
+        "2.1.1"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\micromark-extension-gfm-table@2.1.1\\node_modules\\micromark-extension-gfm-table"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/micromark/micromark-extension-gfm-table#readme",
+      "description": "micromark extension to support GFM tables"
+    },
+    {
+      "name": "micromark-extension-gfm-tagfilter",
+      "versions": [
+        "2.0.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\micromark-extension-gfm-tagfilter@2.0.0\\node_modules\\micromark-extension-gfm-tagfilter"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/micromark/micromark-extension-gfm-tagfilter#readme",
+      "description": "micromark extension to support GFM tagfilter"
+    },
+    {
+      "name": "micromark-extension-gfm-task-list-item",
+      "versions": [
+        "2.1.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\micromark-extension-gfm-task-list-item@2.1.0\\node_modules\\micromark-extension-gfm-task-list-item"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/micromark/micromark-extension-gfm-task-list-item#readme",
+      "description": "micromark extension to support GFM task list items"
+    },
+    {
+      "name": "micromark-extension-llm-math",
+      "versions": [
+        "3.1.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\micromark-extension-llm-math@3.1.0\\node_modules\\micromark-extension-llm-math"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/ofk/micromark-extension-llm-math#readme",
+      "description": "micromark extension to support math (`$C_L$`, `\\(C_L\\)`)"
+    },
+    {
+      "name": "micromark-factory-destination",
+      "versions": [
+        "2.0.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\micromark-factory-destination@2.0.0\\node_modules\\micromark-factory-destination"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/micromark/micromark/tree/main#readme",
+      "description": "micromark factory to parse destinations (found in resources, definitions)"
+    },
+    {
+      "name": "micromark-factory-label",
+      "versions": [
+        "2.0.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\micromark-factory-label@2.0.0\\node_modules\\micromark-factory-label"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/micromark/micromark/tree/main#readme",
+      "description": "micromark factory to parse labels (found in media, definitions)"
+    },
+    {
+      "name": "micromark-factory-space",
+      "versions": [
+        "2.1.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\micromark-factory-space@2.1.0\\node_modules\\micromark-factory-space"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/micromark/micromark/tree/main#readme",
+      "description": "micromark factory to parse markdown space (found in lots of places)"
+    },
+    {
+      "name": "micromark-factory-title",
+      "versions": [
+        "2.0.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\micromark-factory-title@2.0.0\\node_modules\\micromark-factory-title"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/micromark/micromark/tree/main#readme",
+      "description": "micromark factory to parse markdown titles (found in resources, definitions)"
+    },
+    {
+      "name": "micromark-factory-whitespace",
+      "versions": [
+        "2.0.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\micromark-factory-whitespace@2.0.0\\node_modules\\micromark-factory-whitespace"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/micromark/micromark/tree/main#readme",
+      "description": "micromark factory to parse markdown whitespace (found in lots of places)"
+    },
+    {
+      "name": "micromark-util-character",
+      "versions": [
+        "2.1.1"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\micromark-util-character@2.1.1\\node_modules\\micromark-util-character"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/micromark/micromark/tree/main#readme",
+      "description": "micromark utility to handle character codes"
+    },
+    {
+      "name": "micromark-util-chunked",
+      "versions": [
+        "2.0.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\micromark-util-chunked@2.0.0\\node_modules\\micromark-util-chunked"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/micromark/micromark/tree/main#readme",
+      "description": "micromark utility to splice and push with giant arrays"
+    },
+    {
+      "name": "micromark-util-classify-character",
+      "versions": [
+        "2.0.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\micromark-util-classify-character@2.0.0\\node_modules\\micromark-util-classify-character"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/micromark/micromark/tree/main#readme",
+      "description": "micromark utility to classify whether a character is whitespace or punctuation"
+    },
+    {
+      "name": "micromark-util-combine-extensions",
+      "versions": [
+        "2.0.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\micromark-util-combine-extensions@2.0.0\\node_modules\\micromark-util-combine-extensions"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/micromark/micromark/tree/main#readme",
+      "description": "micromark utility to combine syntax or html extensions"
+    },
+    {
+      "name": "micromark-util-decode-numeric-character-reference",
+      "versions": [
+        "2.0.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\micromark-util-decode-numeric-character-reference@2.0.0\\node_modules\\micromark-util-decode-numeric-character-reference"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/micromark/micromark/tree/main#readme",
+      "description": "micromark utility to decode numeric character references"
+    },
+    {
+      "name": "micromark-util-decode-string",
+      "versions": [
+        "2.0.1"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\micromark-util-decode-string@2.0.1\\node_modules\\micromark-util-decode-string"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/micromark/micromark/tree/main#readme",
+      "description": "micromark utility to decode markdown strings"
+    },
+    {
+      "name": "micromark-util-edit-map",
+      "versions": [
+        "1.0.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\micromark-util-edit-map@1.0.0\\node_modules\\micromark-util-edit-map"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/micromark/micromark/tree/main#readme",
+      "description": "micromark utility to batch changes to lists of events"
+    },
+    {
+      "name": "micromark-util-encode",
+      "versions": [
+        "2.0.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\micromark-util-encode@2.0.0\\node_modules\\micromark-util-encode"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/micromark/micromark/tree/main#readme",
+      "description": "micromark utility to encode dangerous html characters"
+    },
+    {
+      "name": "micromark-util-html-tag-name",
+      "versions": [
+        "2.0.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\micromark-util-html-tag-name@2.0.0\\node_modules\\micromark-util-html-tag-name"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/micromark/micromark/tree/main#readme",
+      "description": "micromark utility with list of html tag names"
+    },
+    {
+      "name": "micromark-util-normalize-identifier",
+      "versions": [
+        "2.0.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\micromark-util-normalize-identifier@2.0.0\\node_modules\\micromark-util-normalize-identifier"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/micromark/micromark/tree/main#readme",
+      "description": "micromark utility normalize identifiers (as found in references, definitions)"
+    },
+    {
+      "name": "micromark-util-resolve-all",
+      "versions": [
+        "2.0.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\micromark-util-resolve-all@2.0.0\\node_modules\\micromark-util-resolve-all"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/micromark/micromark/tree/main#readme",
+      "description": "micromark utility to resolve subtokens"
+    },
+    {
+      "name": "micromark-util-sanitize-uri",
+      "versions": [
+        "2.0.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\micromark-util-sanitize-uri@2.0.0\\node_modules\\micromark-util-sanitize-uri"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/micromark/micromark/tree/main#readme",
+      "description": "micromark utility to sanitize urls"
+    },
+    {
+      "name": "micromark-util-subtokenize",
+      "versions": [
+        "2.0.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\micromark-util-subtokenize@2.0.0\\node_modules\\micromark-util-subtokenize"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/micromark/micromark/tree/main#readme",
+      "description": "micromark utility to tokenize subtokens"
+    },
+    {
+      "name": "micromark-util-symbol",
+      "versions": [
+        "2.0.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\micromark-util-symbol@2.0.0\\node_modules\\micromark-util-symbol"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/micromark/micromark/tree/main#readme",
+      "description": "micromark utility with symbols"
+    },
+    {
+      "name": "micromark-util-types",
+      "versions": [
+        "2.0.3"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\micromark-util-types@2.0.3\\node_modules\\micromark-util-types"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/micromark/micromark/tree/main#readme",
+      "description": "micromark utility with a couple of typescript types"
+    },
+    {
+      "name": "mlly",
+      "versions": [
+        "1.8.2"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\mlly@1.8.2\\node_modules\\mlly"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/unjs/mlly#readme",
+      "description": "Missing ECMAScript module utils for Node.js"
+    },
+    {
+      "name": "ms",
+      "versions": [
+        "2.1.3"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\ms@2.1.3\\node_modules\\ms"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/vercel/ms#readme",
+      "description": "Tiny millisecond conversion utility"
+    },
+    {
+      "name": "package-manager-detector",
+      "versions": [
+        "1.9.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\package-manager-detector@1.9.0\\node_modules\\package-manager-detector"
+      ],
+      "license": "MIT",
+      "author": "Anthony Fu",
+      "homepage": "https://github.com/antfu-collective/package-manager-detector#readme",
+      "description": "Package manager detector"
+    },
+    {
+      "name": "path-data-parser",
+      "versions": [
+        "0.1.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\path-data-parser@0.1.0\\node_modules\\path-data-parser"
+      ],
+      "license": "MIT",
+      "author": "Preet Shihn",
+      "homepage": "https://github.com/pshihn/path-data-parser#readme",
+      "description": "Yet another SVG path parser. This one's tiny"
+    },
+    {
+      "name": "pathe",
+      "versions": [
+        "2.0.3"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\pathe@2.0.3\\node_modules\\pathe"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/unjs/pathe#readme",
+      "description": "Universal filesystem path utils"
+    },
+    {
+      "name": "pkg-types",
+      "versions": [
+        "1.3.1",
+        "2.4.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\pkg-types@1.3.1\\node_modules\\pkg-types",
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\pkg-types@2.4.0\\node_modules\\pkg-types"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/unjs/pkg-types#readme",
+      "description": "Node.js utilities and TypeScript definitions for `package.json` and `tsconfig.json`"
+    },
+    {
+      "name": "points-on-curve",
+      "versions": [
+        "0.2.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\points-on-curve@0.2.0\\node_modules\\points-on-curve"
+      ],
+      "license": "MIT",
+      "author": "Preet Shihn",
+      "homepage": "https://github.com/pshihn/bezier-points#readme",
+      "description": "Estimate points on a bezier curve or a set of connexted bezier curves"
+    },
+    {
+      "name": "points-on-path",
+      "versions": [
+        "0.2.1"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\points-on-path@0.2.1\\node_modules\\points-on-path"
+      ],
+      "license": "MIT",
+      "author": "Preet Shihn",
+      "homepage": "https://github.com/pshihn/points-on-path#readme",
+      "description": "Estimate points on a SVG path"
+    },
+    {
+      "name": "prismjs",
+      "versions": [
+        "1.30.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\prismjs@1.30.0\\node_modules\\prismjs"
+      ],
+      "license": "MIT",
+      "author": "Lea Verou",
+      "homepage": "https://github.com/PrismJS/prism#readme",
+      "description": "Lightweight, robust, elegant syntax highlighting. A spin-off project from Dabblet."
+    },
+    {
+      "name": "quansync",
+      "versions": [
+        "0.2.11"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\quansync@0.2.11\\node_modules\\quansync"
+      ],
+      "license": "MIT",
+      "author": "Anthony Fu",
+      "homepage": "https://github.com/quansync-dev/quansync#readme",
+      "description": "Create sync/async APIs with usable logic"
+    },
+    {
+      "name": "react",
+      "versions": [
+        "18.3.1"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\react@18.3.1\\node_modules\\react"
+      ],
+      "license": "MIT",
+      "homepage": "https://reactjs.org/",
+      "description": "React is a JavaScript library for building user interfaces."
+    },
+    {
+      "name": "react-dom",
+      "versions": [
+        "18.3.1"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\react-dom@18.3.1_react@18.3.1\\node_modules\\react-dom"
+      ],
+      "license": "MIT",
+      "homepage": "https://reactjs.org/",
+      "description": "React package for working with the DOM."
+    },
+    {
+      "name": "roughjs",
+      "versions": [
+        "4.6.6"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\roughjs@4.6.6\\node_modules\\roughjs"
+      ],
+      "license": "MIT",
+      "author": "Preet Shihn",
+      "homepage": "https://roughjs.com",
+      "description": "Create graphics using HTML Canvas or SVG with a hand-drawn, sketchy, appearance."
+    },
+    {
+      "name": "safer-buffer",
+      "versions": [
+        "2.1.2"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\safer-buffer@2.1.2\\node_modules\\safer-buffer"
+      ],
+      "license": "MIT",
+      "author": "Nikita Skovoroda",
+      "homepage": "https://github.com/ChALkeR/safer-buffer#readme",
+      "description": "Modern Buffer API polyfill without footguns"
+    },
+    {
+      "name": "scheduler",
+      "versions": [
+        "0.23.2"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\scheduler@0.23.2\\node_modules\\scheduler"
+      ],
+      "license": "MIT",
+      "homepage": "https://reactjs.org/",
+      "description": "Cooperative scheduler for the browser environment."
+    },
+    {
+      "name": "stylis",
+      "versions": [
+        "4.4.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\stylis@4.4.0\\node_modules\\stylis"
+      ],
+      "license": "MIT",
+      "author": "Sultan Tarimo",
+      "homepage": "https://github.com/thysultan/stylis.js",
+      "description": "A Light–weight CSS Preprocessor"
+    },
+    {
+      "name": "tinyexec",
+      "versions": [
+        "1.3.1"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\tinyexec@1.3.1\\node_modules\\tinyexec"
+      ],
+      "license": "MIT",
+      "author": "James Garbutt",
+      "homepage": "https://github.com/tinylibs/tinyexec#readme",
+      "description": "A minimal library for executing processes in Node"
+    },
+    {
+      "name": "ts-dedent",
+      "versions": [
+        "2.3.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\ts-dedent@2.3.0\\node_modules\\ts-dedent"
+      ],
+      "license": "MIT",
+      "author": "Tamino Martinius",
+      "homepage": "https://github.com/tamino-martinius/node-ts-dedent#readme",
+      "description": "TypeScript package which smartly trims and strips indentation from multi-line strings"
+    },
+    {
+      "name": "ufo",
+      "versions": [
+        "1.6.4"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\ufo@1.6.4\\node_modules\\ufo"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/unjs/ufo#readme",
+      "description": "URL utils for humans"
+    },
+    {
+      "name": "unist-util-is",
+      "versions": [
+        "6.0.1"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\unist-util-is@6.0.1\\node_modules\\unist-util-is"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/syntax-tree/unist-util-is#readme",
+      "description": "unist utility to check if a node passes a test"
+    },
+    {
+      "name": "unist-util-remove-position",
+      "versions": [
+        "5.0.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\unist-util-remove-position@5.0.0\\node_modules\\unist-util-remove-position"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/syntax-tree/unist-util-remove-position#readme",
+      "description": "unist utility to remove positions from a tree"
+    },
+    {
+      "name": "unist-util-stringify-position",
+      "versions": [
+        "4.0.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\unist-util-stringify-position@4.0.0\\node_modules\\unist-util-stringify-position"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/syntax-tree/unist-util-stringify-position#readme",
+      "description": "unist utility to serialize a node, position, or point as a human readable location"
+    },
+    {
+      "name": "unist-util-visit",
+      "versions": [
+        "5.2.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\unist-util-visit@5.2.0\\node_modules\\unist-util-visit"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/syntax-tree/unist-util-visit#readme",
+      "description": "unist utility to visit nodes"
+    },
+    {
+      "name": "unist-util-visit-parents",
+      "versions": [
+        "6.1.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\unist-util-visit-parents@6.1.0\\node_modules\\unist-util-visit-parents"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/syntax-tree/unist-util-visit-parents#readme",
+      "description": "unist utility to recursively walk over nodes, with ancestral information"
+    },
+    {
+      "name": "use-sync-external-store",
+      "versions": [
+        "1.2.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\use-sync-external-store@1.2.0_react@18.3.1\\node_modules\\use-sync-external-store"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/facebook/react#readme",
+      "description": "Backwards compatible shim for React's useSyncExternalStore. Works with any React that supports hooks."
+    },
+    {
+      "name": "uuid",
+      "versions": [
+        "11.1.1"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\uuid@11.1.1\\node_modules\\uuid"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/uuidjs/uuid#readme",
+      "description": "RFC9562 UUIDs"
+    },
+    {
+      "name": "vscode-jsonrpc",
+      "versions": [
+        "8.2.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\vscode-jsonrpc@8.2.0\\node_modules\\vscode-jsonrpc"
+      ],
+      "license": "MIT",
+      "author": "Microsoft Corporation",
+      "homepage": "https://github.com/Microsoft/vscode-languageserver-node#readme",
+      "description": "A json rpc implementation over streams"
+    },
+    {
+      "name": "vscode-languageserver",
+      "versions": [
+        "9.0.1"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\vscode-languageserver@9.0.1\\node_modules\\vscode-languageserver"
+      ],
+      "license": "MIT",
+      "author": "Microsoft Corporation",
+      "homepage": "https://github.com/Microsoft/vscode-languageserver-node#readme",
+      "description": "Language server implementation for node"
+    },
+    {
+      "name": "vscode-languageserver-protocol",
+      "versions": [
+        "3.17.5"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\vscode-languageserver-protocol@3.17.5\\node_modules\\vscode-languageserver-protocol"
+      ],
+      "license": "MIT",
+      "author": "Microsoft Corporation",
+      "homepage": "https://github.com/Microsoft/vscode-languageserver-node#readme",
+      "description": "VSCode Language Server Protocol implementation"
+    },
+    {
+      "name": "vscode-languageserver-textdocument",
+      "versions": [
+        "1.0.16"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\vscode-languageserver-textdocument@1.0.16\\node_modules\\vscode-languageserver-textdocument"
+      ],
+      "license": "MIT",
+      "author": "Microsoft Corporation",
+      "homepage": "https://github.com/microsoft/vscode-languageserver-node/tree/main/textDocument",
+      "description": "A simple text document implementation for Node LSP servers"
+    },
+    {
+      "name": "vscode-languageserver-types",
+      "versions": [
+        "3.17.5"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\vscode-languageserver-types@3.17.5\\node_modules\\vscode-languageserver-types"
+      ],
+      "license": "MIT",
+      "author": "Microsoft Corporation",
+      "homepage": "https://github.com/Microsoft/vscode-languageserver-node#readme",
+      "description": "Types used by the Language server for node"
+    },
+    {
+      "name": "vscode-uri",
+      "versions": [
+        "3.0.8"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\vscode-uri@3.0.8\\node_modules\\vscode-uri"
+      ],
+      "license": "MIT",
+      "author": "Microsoft",
+      "homepage": "https://github.com/microsoft/vscode-uri#readme",
+      "description": "The URI implementation that is used by VS Code and its extensions"
+    },
+    {
+      "name": "zustand",
+      "versions": [
+        "4.4.7"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\zustand@4.4.7_@types+react@18.3.31_react@18.3.1\\node_modules\\zustand"
+      ],
+      "license": "MIT",
+      "author": "Paul Henschel",
+      "homepage": "https://github.com/pmndrs/zustand",
+      "description": "🐻 Bear necessities for state management in React"
+    },
+    {
+      "name": "zwitch",
+      "versions": [
+        "2.0.4"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\zwitch@2.0.4\\node_modules\\zwitch"
+      ],
+      "license": "MIT",
+      "author": "Titus Wormer",
+      "homepage": "https://github.com/wooorm/zwitch#readme",
+      "description": "Handle values based on a property"
+    }
+  ],
+  "Apache-2.0": [
+    {
+      "name": "@chevrotain/cst-dts-gen",
+      "versions": [
+        "11.0.3"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@chevrotain+cst-dts-gen@11.0.3\\node_modules\\@chevrotain/cst-dts-gen"
+      ],
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/Chevrotain/chevrotain#readme",
+      "description": "Generates type definitions for Chevrotain CST nodes"
+    },
+    {
+      "name": "@chevrotain/gast",
+      "versions": [
+        "11.0.3"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@chevrotain+gast@11.0.3\\node_modules\\@chevrotain/gast"
+      ],
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/Chevrotain/chevrotain#readme",
+      "description": "Grammar AST structure for Chevrotain Parsers"
+    },
+    {
+      "name": "@chevrotain/regexp-to-ast",
+      "versions": [
+        "11.0.3"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@chevrotain+regexp-to-ast@11.0.3\\node_modules\\@chevrotain/regexp-to-ast"
+      ],
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/Chevrotain/chevrotain#readme",
+      "description": "Parses a Regular Expression and outputs an AST"
+    },
+    {
+      "name": "@chevrotain/types",
+      "versions": [
+        "11.0.3"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@chevrotain+types@11.0.3\\node_modules\\@chevrotain/types"
+      ],
+      "license": "Apache-2.0",
+      "author": "Shahar Soel",
+      "homepage": "https://chevrotain.io/documentation/",
+      "description": "Type Signatures and API Website for Chevrotain"
+    },
+    {
+      "name": "@chevrotain/utils",
+      "versions": [
+        "11.0.3"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\@chevrotain+utils@11.0.3\\node_modules\\@chevrotain/utils"
+      ],
+      "license": "Apache-2.0",
+      "author": "Shahar Soel",
+      "homepage": "https://github.com/Chevrotain/chevrotain#readme",
+      "description": "common utilities"
+    },
+    {
+      "name": "chevrotain",
+      "versions": [
+        "11.0.3"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\chevrotain@11.0.3\\node_modules\\chevrotain"
+      ],
+      "license": "Apache-2.0",
+      "author": "Shahar Soel",
+      "homepage": "https://chevrotain.io/docs/",
+      "description": "Chevrotain is a high performance fault tolerant javascript parsing DSL for building recursive decent parsers"
+    }
+  ],
+  "ISC": [
+    {
+      "name": "d3",
+      "versions": [
+        "7.9.2"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\d3@7.9.2\\node_modules\\d3"
+      ],
+      "license": "ISC",
+      "author": "Mike Bostock",
+      "homepage": "https://d3js.org",
+      "description": "Data-Driven Documents"
+    },
+    {
+      "name": "d3-array",
+      "versions": [
+        "3.2.5"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\d3-array@3.2.5\\node_modules\\d3-array"
+      ],
+      "license": "ISC",
+      "author": "Mike Bostock",
+      "homepage": "https://d3js.org/d3-array/",
+      "description": "Array manipulation, ordering, searching, summarizing, etc."
+    },
+    {
+      "name": "d3-axis",
+      "versions": [
+        "3.0.1"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\d3-axis@3.0.1\\node_modules\\d3-axis"
+      ],
+      "license": "ISC",
+      "author": "Mike Bostock",
+      "homepage": "https://d3js.org/d3-axis/",
+      "description": "Displays automatic reference lines for scales."
+    },
+    {
+      "name": "d3-brush",
+      "versions": [
+        "3.0.1"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\d3-brush@3.0.1\\node_modules\\d3-brush"
+      ],
+      "license": "ISC",
+      "author": "Mike Bostock",
+      "homepage": "https://d3js.org/d3-brush/",
+      "description": "Select a one- or two-dimensional region using the mouse or touch."
+    },
+    {
+      "name": "d3-chord",
+      "versions": [
+        "3.0.2"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\d3-chord@3.0.2\\node_modules\\d3-chord"
+      ],
+      "license": "ISC",
+      "author": "Mike Bostock",
+      "homepage": "https://d3js.org/d3-chord/",
+      "description": "Visualize relationships or network flow with an aesthetically-pleasing circular layout."
+    },
+    {
+      "name": "d3-color",
+      "versions": [
+        "3.1.1"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\d3-color@3.1.1\\node_modules\\d3-color"
+      ],
+      "license": "ISC",
+      "author": "Mike Bostock",
+      "homepage": "https://d3js.org/d3-color/",
+      "description": "Color spaces! RGB, HSL, Cubehelix, Lab and HCL (Lch)."
+    },
+    {
+      "name": "d3-contour",
+      "versions": [
+        "4.0.3"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\d3-contour@4.0.3\\node_modules\\d3-contour"
+      ],
+      "license": "ISC",
+      "author": "Mike Bostock",
+      "homepage": "https://d3js.org/d3-contour/",
+      "description": "Compute contour polygons using marching squares."
+    },
+    {
+      "name": "d3-delaunay",
+      "versions": [
+        "6.0.6"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\d3-delaunay@6.0.6\\node_modules\\d3-delaunay"
+      ],
+      "license": "ISC",
+      "author": "Mike Bostock",
+      "homepage": "https://github.com/d3/d3-delaunay",
+      "description": "Compute the Voronoi diagram of a set of two-dimensional points."
+    },
+    {
+      "name": "d3-dispatch",
+      "versions": [
+        "3.0.2"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\d3-dispatch@3.0.2\\node_modules\\d3-dispatch"
+      ],
+      "license": "ISC",
+      "author": "Mike Bostock",
+      "homepage": "https://d3js.org/d3-dispatch/",
+      "description": "Register named callbacks and call them with arguments."
+    },
+    {
+      "name": "d3-drag",
+      "versions": [
+        "3.0.1"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\d3-drag@3.0.1\\node_modules\\d3-drag"
+      ],
+      "license": "ISC",
+      "author": "Mike Bostock",
+      "homepage": "https://d3js.org/d3-drag/",
+      "description": "Drag and drop SVG, HTML or Canvas using mouse or touch input."
+    },
+    {
+      "name": "d3-dsv",
+      "versions": [
+        "3.0.2"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\d3-dsv@3.0.2\\node_modules\\d3-dsv"
+      ],
+      "license": "ISC",
+      "author": "Mike Bostock",
+      "homepage": "https://d3js.org/d3-dsv/",
+      "description": "A parser and formatter for delimiter-separated values, such as CSV and TSV"
+    },
+    {
+      "name": "d3-fetch",
+      "versions": [
+        "3.0.2"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\d3-fetch@3.0.2\\node_modules\\d3-fetch"
+      ],
+      "license": "ISC",
+      "author": "Mike Bostock",
+      "homepage": "https://d3js.org/d3-fetch/",
+      "description": "Convenient parsing for Fetch."
+    },
+    {
+      "name": "d3-force",
+      "versions": [
+        "3.0.1"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\d3-force@3.0.1\\node_modules\\d3-force"
+      ],
+      "license": "ISC",
+      "author": "Mike Bostock",
+      "homepage": "https://d3js.org/d3-force/",
+      "description": "Force-directed graph layout using velocity Verlet integration."
+    },
+    {
+      "name": "d3-format",
+      "versions": [
+        "3.1.3"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\d3-format@3.1.3\\node_modules\\d3-format"
+      ],
+      "license": "ISC",
+      "author": "Mike Bostock",
+      "homepage": "https://d3js.org/d3-format/",
+      "description": "Format numbers for human consumption."
+    },
+    {
+      "name": "d3-geo",
+      "versions": [
+        "3.1.2"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\d3-geo@3.1.2\\node_modules\\d3-geo"
+      ],
+      "license": "ISC",
+      "author": "Mike Bostock",
+      "homepage": "https://d3js.org/d3-geo/",
+      "description": "Shapes and calculators for spherical coordinates."
+    },
+    {
+      "name": "d3-hierarchy",
+      "versions": [
+        "3.1.3"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\d3-hierarchy@3.1.3\\node_modules\\d3-hierarchy"
+      ],
+      "license": "ISC",
+      "author": "Mike Bostock",
+      "homepage": "https://d3js.org/d3-hierarchy/",
+      "description": "Layout algorithms for visualizing hierarchical data."
+    },
+    {
+      "name": "d3-interpolate",
+      "versions": [
+        "3.0.2"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\d3-interpolate@3.0.2\\node_modules\\d3-interpolate"
+      ],
+      "license": "ISC",
+      "author": "Mike Bostock",
+      "homepage": "https://d3js.org/d3-interpolate/",
+      "description": "Interpolate numbers, colors, strings, arrays, objects, whatever!"
+    },
+    {
+      "name": "d3-path",
+      "versions": [
+        "3.1.1"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\d3-path@3.1.1\\node_modules\\d3-path"
+      ],
+      "license": "ISC",
+      "author": "Mike Bostock",
+      "homepage": "https://d3js.org/d3-path/",
+      "description": "Serialize Canvas path commands to SVG."
+    },
+    {
+      "name": "d3-polygon",
+      "versions": [
+        "3.0.2"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\d3-polygon@3.0.2\\node_modules\\d3-polygon"
+      ],
+      "license": "ISC",
+      "author": "Mike Bostock",
+      "homepage": "https://d3js.org/d3-polygon/",
+      "description": "Operations for two-dimensional polygons."
+    },
+    {
+      "name": "d3-quadtree",
+      "versions": [
+        "3.0.2"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\d3-quadtree@3.0.2\\node_modules\\d3-quadtree"
+      ],
+      "license": "ISC",
+      "author": "Mike Bostock",
+      "homepage": "https://d3js.org/d3-quadtree/",
+      "description": "Two-dimensional recursive spatial subdivision."
+    },
+    {
+      "name": "d3-random",
+      "versions": [
+        "3.0.2"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\d3-random@3.0.2\\node_modules\\d3-random"
+      ],
+      "license": "ISC",
+      "author": "Mike Bostock",
+      "homepage": "https://d3js.org/d3-random/",
+      "description": "Generate random numbers from various distributions."
+    },
+    {
+      "name": "d3-scale",
+      "versions": [
+        "4.0.3"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\d3-scale@4.0.3\\node_modules\\d3-scale"
+      ],
+      "license": "ISC",
+      "author": "Mike Bostock",
+      "homepage": "https://d3js.org/d3-scale/",
+      "description": "Encodings that map abstract data to visual representation."
+    },
+    {
+      "name": "d3-scale-chromatic",
+      "versions": [
+        "3.1.1"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\d3-scale-chromatic@3.1.1\\node_modules\\d3-scale-chromatic"
+      ],
+      "license": "ISC",
+      "author": "Mike Bostock",
+      "homepage": "https://d3js.org/d3-scale-chromatic/",
+      "description": "Sequential, diverging and categorical color schemes."
+    },
+    {
+      "name": "d3-selection",
+      "versions": [
+        "3.0.1"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\d3-selection@3.0.1\\node_modules\\d3-selection"
+      ],
+      "license": "ISC",
+      "author": "Mike Bostock",
+      "homepage": "https://d3js.org/d3-selection/",
+      "description": "Data-driven DOM manipulation: select elements and join them to data."
+    },
+    {
+      "name": "d3-shape",
+      "versions": [
+        "3.2.1"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\d3-shape@3.2.1\\node_modules\\d3-shape"
+      ],
+      "license": "ISC",
+      "author": "Mike Bostock",
+      "homepage": "https://d3js.org/d3-shape/",
+      "description": "Graphical primitives for visualization, such as lines and areas."
+    },
+    {
+      "name": "d3-time",
+      "versions": [
+        "3.1.1"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\d3-time@3.1.1\\node_modules\\d3-time"
+      ],
+      "license": "ISC",
+      "author": "Mike Bostock",
+      "homepage": "https://d3js.org/d3-time/",
+      "description": "A calculator for humanity’s peculiar conventions of time."
+    },
+    {
+      "name": "d3-time-format",
+      "versions": [
+        "4.1.1"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\d3-time-format@4.1.1\\node_modules\\d3-time-format"
+      ],
+      "license": "ISC",
+      "author": "Mike Bostock",
+      "homepage": "https://d3js.org/d3-time-format/",
+      "description": "A JavaScript time formatter and parser inspired by strftime and strptime."
+    },
+    {
+      "name": "d3-timer",
+      "versions": [
+        "3.0.2"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\d3-timer@3.0.2\\node_modules\\d3-timer"
+      ],
+      "license": "ISC",
+      "author": "Mike Bostock",
+      "homepage": "https://d3js.org/d3-timer/",
+      "description": "An efficient queue capable of managing thousands of concurrent animations."
+    },
+    {
+      "name": "d3-transition",
+      "versions": [
+        "3.0.2"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\d3-transition@3.0.2_d3-selection@3.0.1\\node_modules\\d3-transition"
+      ],
+      "license": "ISC",
+      "author": "Mike Bostock",
+      "homepage": "https://d3js.org/d3-transition/",
+      "description": "Animated transitions for D3 selections."
+    },
+    {
+      "name": "d3-zoom",
+      "versions": [
+        "3.0.1"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\d3-zoom@3.0.1\\node_modules\\d3-zoom"
+      ],
+      "license": "ISC",
+      "author": "Mike Bostock",
+      "homepage": "https://d3js.org/d3-zoom/",
+      "description": "Pan and zoom SVG, HTML or Canvas using mouse or touch input."
+    },
+    {
+      "name": "delaunator",
+      "versions": [
+        "5.1.0"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\delaunator@5.1.0\\node_modules\\delaunator"
+      ],
+      "license": "ISC",
+      "author": "Vladimir Agafonkin",
+      "homepage": "https://github.com/mapbox/delaunator#readme",
+      "description": "An incredibly fast JavaScript library for Delaunay triangulation of 2D points"
+    },
+    {
+      "name": "idb",
+      "versions": [
+        "8.0.3"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\idb@8.0.3\\node_modules\\idb"
+      ],
+      "license": "ISC",
+      "author": "Jake Archibald",
+      "homepage": "https://github.com/jakearchibald/idb#readme",
+      "description": "A small wrapper that makes IndexedDB usable"
+    },
+    {
+      "name": "internmap",
+      "versions": [
+        "1.0.1",
+        "2.0.3"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\internmap@1.0.1\\node_modules\\internmap",
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\internmap@2.0.3\\node_modules\\internmap"
+      ],
+      "license": "ISC",
+      "author": "Mike Bostock",
+      "homepage": "https://github.com/mbostock/internmap/",
+      "description": "Map and Set with automatic key interning"
+    }
+  ],
+  "BSD-3-Clause": [
+    {
+      "name": "d3-array",
+      "versions": [
+        "2.12.1"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\d3-array@2.12.1\\node_modules\\d3-array"
+      ],
+      "license": "BSD-3-Clause",
+      "author": "Mike Bostock",
+      "homepage": "https://d3js.org/d3-array/",
+      "description": "Array manipulation, ordering, searching, summarizing, etc."
+    },
+    {
+      "name": "d3-ease",
+      "versions": [
+        "3.0.2"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\d3-ease@3.0.2\\node_modules\\d3-ease"
+      ],
+      "license": "BSD-3-Clause",
+      "author": "Mike Bostock",
+      "homepage": "https://d3js.org/d3-ease/",
+      "description": "Easing functions for smooth animation."
+    },
+    {
+      "name": "d3-path",
+      "versions": [
+        "1.0.9"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\d3-path@1.0.9\\node_modules\\d3-path"
+      ],
+      "license": "BSD-3-Clause",
+      "author": "Mike Bostock",
+      "homepage": "https://d3js.org/d3-path/",
+      "description": "Serialize Canvas path commands to SVG."
+    },
+    {
+      "name": "d3-sankey",
+      "versions": [
+        "0.12.3"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\d3-sankey@0.12.3\\node_modules\\d3-sankey"
+      ],
+      "license": "BSD-3-Clause",
+      "author": "Mike Bostock",
+      "homepage": "https://github.com/d3/d3-sankey",
+      "description": "Visualize flow between nodes in a directed acyclic network."
+    },
+    {
+      "name": "d3-shape",
+      "versions": [
+        "1.3.7"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\d3-shape@1.3.7\\node_modules\\d3-shape"
+      ],
+      "license": "BSD-3-Clause",
+      "author": "Mike Bostock",
+      "homepage": "https://d3js.org/d3-shape/",
+      "description": "Graphical primitives for visualization, such as lines and areas."
+    },
+    {
+      "name": "rw",
+      "versions": [
+        "1.3.3"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\rw@1.3.3\\node_modules\\rw"
+      ],
+      "license": "BSD-3-Clause",
+      "author": "Mike Bostock",
+      "homepage": "https://github.com/mbostock/rw",
+      "description": "Now stdin and stdout are files."
+    }
+  ],
+  "(MPL-2.0 OR Apache-2.0)": [
+    {
+      "name": "dompurify",
+      "versions": [
+        "3.4.17"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\dompurify@3.4.17\\node_modules\\dompurify"
+      ],
+      "license": "(MPL-2.0 OR Apache-2.0)",
+      "author": "Dr.-Ing. Mario Heiderich, Cure53",
+      "homepage": "https://github.com/cure53/DOMPurify",
+      "description": "DOMPurify is a DOM-only, super-fast, uber-tolerant XSS sanitizer for HTML, MathML and SVG. It runs as JavaScript and works in all modern browsers, as well as in Node.js (via jsdom). DOMPurify is written by security people who have vast background in web attacks and XSS. Fear not."
+    }
+  ],
+  "Unlicense": [
+    {
+      "name": "robust-predicates",
+      "versions": [
+        "3.0.3"
+      ],
+      "paths": [
+        "E:\\Deepseek chat CE for Windows\\frontend\\node_modules\\.pnpm\\robust-predicates@3.0.3\\node_modules\\robust-predicates"
+      ],
+      "license": "Unlicense",
+      "author": "Vladimir Agafonkin",
+      "homepage": "https://github.com/mourner/robust-predicates#readme",
+      "description": "Fast robust predicates for computational geometry"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+<Window x:Class="DeepSeekCE.Uninstall.SuccessDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="卸载成功"
+        Width="460"
+        Height="260"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        Background="#151517"
+        Foreground="#EDEDED"
+        FontFamily="Segoe UI"
+        ShowInTaskbar="False">
+  <Grid Margin="28,24">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <StackPanel Grid.Row="0" Orientation="Horizontal">
+      <Border Width="40" Height="40" CornerRadius="20" Background="#1F6F3D">
+        <TextBlock Text="✓" FontSize="22" Foreground="#8BF0B0" HorizontalAlignment="Center" VerticalAlignment="Center" />
+      </Border>
+      <TextBlock Text="卸载成功" FontSize="22" FontWeight="SemiBold" Margin="14,0,0,0" VerticalAlignment="Center" />
+    </StackPanel>
+
+    <TextBlock Grid.Row="1" Margin="0,18,0,0" Foreground="#B9B9C0" FontSize="13" TextWrapping="Wrap"
+               Text="DeepSeek CE 已从本机移除。聊天记录按你的选择保留或删除。" />
+
+    <Border Grid.Row="2" Margin="0,18,0,0" Padding="12,10" Background="#1F1F23" CornerRadius="8" VerticalAlignment="Top">
+      <TextBlock x:Name="RepositoryText" Foreground="#8A8A92" FontSize="12" TextWrapping="Wrap"
+                 Text="仓库：https://github.com/ChenMoZhongChen/DeepseekCE" />
+    </Border>
+
+    <Button Grid.Row="3" Content="确定" Width="100" HorizontalAlignment="Right"
+            Background="#4D6BFE" BorderThickness="0" Foreground="#FFFFFF" Padding="16,8"
+            Cursor="Hand" Click="Ok_Click" />
+  </Grid>
+</Window>

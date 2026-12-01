@@ -1,0 +1,40 @@
+<Window x:Class="DeepSeekCE.Uninstall.ConfirmDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="确认删除聊天记录"
+        Width="480"
+        Height="250"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        Background="#151517"
+        Foreground="#EDEDED"
+        FontFamily="Segoe UI"
+        ShowInTaskbar="False">
+  <Grid Margin="24,20">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <TextBlock Grid.Row="0" Text="删除聊天记录" FontSize="18" FontWeight="SemiBold" />
+    <TextBlock Grid.Row="1" Margin="0,10,0,0" Foreground="#B9B9C0" FontSize="13" TextWrapping="Wrap"
+               Text="此操作不可恢复。请输入下面的短语以确认：" />
+    <Border Grid.Row="2" Margin="0,10,0,0" Padding="10,8" Background="#1F1F23" CornerRadius="6">
+      <TextBlock Text="我确定删除对话记录" Foreground="#FF7B72" FontFamily="Consolas" FontSize="14" />
+    </Border>
+
+    <StackPanel Grid.Row="3" Margin="0,10,0,0">
+      <TextBox x:Name="Input" Background="#1F1F23" Foreground="#EDEDED" BorderBrush="#3A3A40"
+               Padding="8,7" FontSize="14" />
+      <TextBlock x:Name="ErrorText" Foreground="#FF7B72" FontSize="12" Margin="0,6,0,0" />
+    </StackPanel>
+
+    <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+      <Button Content="取消" Width="90" Margin="0,0,10,0" Click="Cancel_Click" />
+      <Button Content="确定删除" Width="110" Background="#D9534F" Click="Ok_Click" />
+    </StackPanel>
+  </Grid>
+</Window>
