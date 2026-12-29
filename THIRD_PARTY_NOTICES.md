@@ -58,6 +58,14 @@ corepack pnpm licenses list --prod --json > ..\licenses\frontend-licenses.json
 - 通知：`licenses/WebView2-NOTICE.txt`
 - WebView2 Evergreen Runtime 由用户系统安装，不随本应用打包，适用 Microsoft 的运行时条款
 
+
+## 5.1 Android 宿主
+
+- Android 端为原生 Java + WebView，不引入额外第三方库
+- 界面资源同样来自 chat-demo 构建产物
+- 系统 WebView 由 Android 系统提供，适用相应 Android / 厂商条款
+- API Key 使用 Android Keystore AES-GCM 加密保存
+
 ## 6. DeepSeek 名称、Logo 与商标
 
 - “DeepSeek”、鲸鱼标识及相关品牌素材归 DeepSeek 所有，**不在本项目 MIT 许可范围内**

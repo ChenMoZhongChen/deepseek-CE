@@ -1,0 +1,258 @@
+package com.chenmozhongchen.deepseekce;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.util.Log;
+import android.webkit.JavascriptInterface;
+import android.webkit.WebView;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
+import java.util.TimeZone;
+
+/** 通过 @JavascriptInterface 模拟 Windows 版 WebView2 的消息桥。 */
+public final class Bridge {
+    private static final String TAG = "DsCeBridge";
+    private final MainActivity activity;
+    private final WebView webView;
+    private final SecureStore secure;
+    private final SharedPreferences profile;
+
+    public Bridge(MainActivity activity, WebView webView, SecureStore secure) {
+        this.activity = activity;
+        this.webView = webView;
+        this.secure = secure;
+        this.profile = activity.getSharedPreferences("dsce_profile", Context.MODE_PRIVATE);
+    }
+
+    @JavascriptInterface
+    public String getApiKey() {
+        return secure.getApiKey();
+    }
+
+    @JavascriptInterface
+    public void setApiKey(String value) {
+        secure.setApiKey(value == null ? "" : value);
+    }
+
+    @JavascriptInterface
+    public void clearApiKey() {
+        secure.clearApiKey();
+    }
+
+    @JavascriptInterface
+    public void postMessage(String json) {
+        try {
+            JSONObject message = new JSONObject(json);
+            final String type = message.optString("type", "");
+            final String id = message.has("id") && !message.isNull("id") ? message.optString("id") : null;
+            final JSONObject payload = message.optJSONObject("payload");
+            webView.post(() -> handle(type, id, payload));
+        } catch (Exception error) {
+            Log.w(TAG, "postMessage parse failed", error);
+        }
+    }
+
+    private void handle(String type, String id, JSONObject payload) {
+        try {
+            switch (type) {
+                case "settings.key":
+                    if (payload != null) {
+                        String key = payload.optString("key", "");
+                        if (key.isEmpty()) secure.clearApiKey(); else secure.setApiKey(key);
+                    }
+                    break;
+                case "account.state":
+                    reply("account.state", id, readState());
+                    break;
+                case "account.login":
+                    activity.loadPlatform("https://platform.deepseek.com/sign_in");
+                    break;
+                case "account.open":
+                    if (payload != null) {
+                        String url = payload.optString("url", "");
+                        if (url.startsWith("https://platform.deepseek.com")) activity.loadPlatform(url);
+                    }
+                    break;
+                case "platform.back":
+                    activity.loadApp();
+                    break;
+                case "account.profile":
+                    if (payload != null) saveProfile(payload);
+                    break;
+                case "account.refresh": {
+                    String token = secure.getPlatformToken();
+                    if (token.isEmpty()) {
+                        reply("account.refresh", id, new JSONObject().put("ok", false));
+                    } else {
+                        refreshBalance(id, token);
+                    }
+                    break;
+                }
+                case "account.logout":
+                    logout();
+                    reply("account.state", id, readState());
+                    break;
+                case "app.log":
+                    if (payload != null) log(payload.optString("message", ""));
+                    break;
+                default:
+                    break;
+            }
+        } catch (Exception error) {
+            Log.w(TAG, "handle failed: " + type, error);
+        }
+    }
+
+    private JSONObject readState() throws Exception {
+        String token = secure.getPlatformToken();
+        String name = profile.getString("name", "");
+        String balance = profile.getString("balance", "");
+        boolean loggedIn = !token.isEmpty() || !name.isEmpty();
+        JSONObject state = new JSONObject();
+        state.put("loggedIn", loggedIn);
+        state.put("name", loggedIn ? name : JSONObject.NULL);
+        state.put("phone", loggedIn ? profile.getString("phone", "") : JSONObject.NULL);
+        state.put("email", loggedIn ? profile.getString("email", "") : JSONObject.NULL);
+        state.put("avatar", loggedIn ? profile.getString("avatar", "") : JSONObject.NULL);
+        if (loggedIn && !balance.isEmpty()) state.put("balance", balance);
+        return state;
+    }
+
+    private void saveProfile(JSONObject payload) throws Exception {
+        String token = payload.optString("token", "");
+        if (!token.isEmpty()) secure.setPlatformToken(token);
+        String name = payload.optString("name", "");
+        String email = payload.optString("email", "");
+        String phone = payload.optString("phone", "");
+        if (name.isEmpty()) name = !email.isEmpty() ? email : phone;
+        profile.edit()
+                .putString("name", name)
+                .putString("email", email)
+                .putString("phone", phone)
+                .putString("avatar", payload.optString("avatar", ""))
+                .putString("balance", payload.optString("balance", ""))
+                .apply();
+
+        JSONObject broadcast = new JSONObject();
+        broadcast.put("loggedIn", true);
+        broadcast.put("name", name);
+        broadcast.put("phone", phone);
+        broadcast.put("email", email);
+        broadcast.put("avatar", payload.optString("avatar", ""));
+        broadcast.put("balance", payload.optString("balance", ""));
+        dispatch("account.profile", null, broadcast);
+    }
+
+    private void logout() {
+        secure.clearPlatformToken();
+        profile.edit().clear().apply();
+    }
+
+    private void refreshBalance(String id, String token) {
+        new Thread(() -> {
+            try {
+                String balance = fetchBalance(token);
+                profile.edit().putString("balance", balance).apply();
+                JSONObject result = new JSONObject();
+                result.put("ok", true);
+                result.put("balance", balance);
+                reply("account.refresh", id, result);
+            } catch (Exception error) {
+                try {
+                    JSONObject result = new JSONObject();
+                    result.put("ok", false);
+                    result.put("error", error.getMessage());
+                    reply("account.refresh", id, result);
+                } catch (Exception ignored) {}
+            }
+        }).start();
+    }
+
+    private static String fetchBalance(String token) throws Exception {
+        HttpURLConnection connection = (HttpURLConnection) new URL(
+                "https://platform.deepseek.com/api/v0/users/get_user_summary").openConnection();
+        connection.setRequestMethod("GET");
+        connection.setConnectTimeout(20000);
+        connection.setReadTimeout(20000);
+        connection.setRequestProperty("Authorization", "Bearer " + token);
+        connection.setRequestProperty("Accept", "application/json");
+        int code = connection.getResponseCode();
+        InputStream stream = code >= 200 && code < 300 ? connection.getInputStream() : connection.getErrorStream();
+        StringBuilder body = new StringBuilder();
+        if (stream != null) {
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(stream, StandardCharsets.UTF_8))) {
+                String line;
+                while ((line = reader.readLine()) != null) body.append(line);
+            }
+        }
+        connection.disconnect();
+        if (code < 200 || code >= 300) throw new IllegalStateException("HTTP " + code + ": " + body);
+
+        JSONObject root = new JSONObject(body.toString());
+        JSONObject data = root.getJSONObject("data").getJSONObject("biz_data");
+        double total = 0;
+        for (String name : new String[]{"normal_wallets", "bonus_wallets"}) {
+            JSONArray wallets = data.optJSONArray(name);
+            if (wallets == null) continue;
+            for (int i = 0; i < wallets.length(); i++) {
+                JSONObject wallet = wallets.optJSONObject(i);
+                if (wallet == null || !"CNY".equals(wallet.optString("currency"))) continue;
+                try { total += Double.parseDouble(wallet.optString("balance", "0")); } catch (Exception ignored) {}
+            }
+        }
+        return String.format(Locale.US, "%.2f", total);
+    }
+
+    private void reply(String type, String id, JSONObject payload) {
+        try {
+            JSONObject message = new JSONObject();
+            message.put("type", type);
+            if (id != null) message.put("id", id);
+            message.put("payload", payload == null ? JSONObject.NULL : payload);
+            dispatch(message);
+        } catch (Exception error) {
+            Log.w(TAG, "reply failed", error);
+        }
+    }
+
+    private void dispatch(String type, String id, JSONObject payload) {
+        try {
+            JSONObject message = new JSONObject();
+            message.put("type", type);
+            if (id != null) message.put("id", id);
+            message.put("payload", payload == null ? JSONObject.NULL : payload);
+            dispatch(message);
+        } catch (Exception ignored) {}
+    }
+
+    private void dispatch(JSONObject message) {
+        final String arg = JSONObject.quote(message.toString());
+        webView.post(() -> webView.evaluateJavascript("window.__dsPostToPage(" + arg + ")", null));
+    }
+
+    private void log(String message) {
+        try {
+            File dir = new File(activity.getFilesDir(), "logs");
+            if (!dir.exists()) dir.mkdirs();
+            SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US);
+            format.setTimeZone(TimeZone.getDefault());
+            String line = format.format(new Date()) + " " + message + "\n";
+            try (FileOutputStream out = new FileOutputStream(new File(dir, "app.log"), true)) {
+                out.write(line.getBytes(StandardCharsets.UTF_8));
+            }
+        } catch (Exception ignored) {}
+    }
+}
