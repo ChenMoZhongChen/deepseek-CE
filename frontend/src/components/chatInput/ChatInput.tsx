@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import { memo, useCallback, useEffect, useLayoutEffect, useRef } from 'react'
+import { memo, useCallback, useLayoutEffect, useRef } from 'react'
 import {
   IconGlobeLanguageOutline14,
   IconPaperclipOutline16,
@@ -189,6 +189,10 @@ const Input = ({ sessionId }: { sessionId: string | null }) => {
             }
           }}
           onKeyDown={(event) => {
+            // 手机端回车只换行，由发送按钮发送；桌面端保持 Enter 发送、Shift+Enter 换行。
+            if (isAndroid || isIosSafari) {
+              return
+            }
             if (event.key !== 'Enter' || event.shiftKey) {
               return
             }
