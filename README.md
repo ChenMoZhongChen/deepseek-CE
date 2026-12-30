@@ -19,13 +19,20 @@ Windows 与 Android 桌面/移动客户端，非官方项目。
 - 用量查询 / 充值：在应用内打开 DeepSeek 平台页面，顶部提供返回栏
 - API Key：DPAPI 加密保存在本机，支持修改、复制并清空
 - 聊天记录：demo 自带 IndexedDB 持久化
+- 会话置顶：左侧会话列表菜单支持「置顶 / 取消置顶」，置顶会话固定在最上方「置顶」分组；Windows 与 Android 各自保存在本机，不跨设备同步
 - 系统托盘图标与菜单
 - 安装程序 / 卸载程序：深色 WPF 界面，可选保留聊天记录，卸载后校验残留
-- Android 10+：同一套 chat-demo、Keystore 加密 API Key、平台登录页、文件选择
+- Android 10+：同一套 chat-demo、Keystore 加密 API Key、平台登录页、语音输入、拍照/相册/文件、外部分享接收、会话置顶
 
 ![账户管理](docs/screenshots/account.png)
 
+![Windows 会话置顶](docs/screenshots/windows-pin.png)
+
 ![Android 账户管理](docs/screenshots/android.png)
+
+![Android 外部分享草稿](docs/screenshots/android-share.png)
+
+![Android 会话置顶](docs/screenshots/android-pin.png)
 
 ## 技术架构
 
@@ -93,7 +100,7 @@ package.cmd
 
 ## Android（10+）
 
-源码在 `android/`，复用 `src/DeepSeekChat.App/demo/` 的构建产物。
+源码在 `android/`；`app/src/main/assets/demo/` 是从 `frontend/dist` 同步的 chat-demo 构建产物。
 
 ```powershell
 cd android
@@ -106,11 +113,15 @@ gradlew.bat assembleDebug
 android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-已构建的测试签名 APK：
+已构建的签名 APK：
 
 ```text
 release/DeepSeekCE-android-0.1.0.apk
 ```
+
+- 包名：`com.cn.xjoffice.app.android`
+- SHA-256：`ECE1521EC6BBE971B49E9771E8F161C32AD9E6CDCDA5AF1E6CA27C0090456607`
+- 签名密钥保存在本地 `K:\keys\deepseek_ce.jks`，不随仓库分发；重新构建 release APK 时请使用同一密钥，否则无法覆盖安装
 
 Android 端说明：
 
@@ -119,8 +130,15 @@ Android 端说明：
 - API Key 用 Android Keystore AES-GCM 加密保存
 - 平台登录在 WebView 内打开，顶部有「← 返回 DeepSeek CE」
 - 启动时没有 API Key 会先打开账户管理页
+- 会话置顶：侧栏会话菜单「置顶 / 取消置顶」，置顶会话固定在最上方「置顶」分组；置顶状态随会话保存在本机（导出/导入历史也会保留）
+- 语音输入：麦克风权限申请 + 录音/转写
+- 附件面板：拍照 / 相册 / 文件
+- 外部分享接收：系统分享面板中的文本、单个/多个文件会加入当前聊天草稿（与在附件面板选择文件共用校验和上传链路），不会自动发送；没有 API Key 时会切到「数据管理」引导填写
+- 导出历史 / 下载文件保存到系统 `下载/DeepSeek CE`
+- 返回键优先关闭弹窗/侧栏，再返回应用
+- 左边缘右滑打开侧栏，侧栏打开时左滑关闭
+- 消息内链接在应用内 WebView 打开
 - 使用系统 WebView，需保持 Android System WebView 为较新版本
-- 附件/图片使用系统文件选择器
 
 ## 数据位置
 
@@ -153,7 +171,9 @@ Android 数据在应用私有目录：Keystore 加密的 API Key / 平台 Token 
 - 应用内链接使用 WebView2 打开，不调用系统浏览器
 - 最小窗口 303×554，低于该尺寸 Windows 分屏可能裁切
 - 安装包使用自签名证书，其他电脑首次运行可能提示未知发布者
-- Android 端仅实现 WebView 宿主、账户、API Key 与附件选择；没有 Windows 托盘、自定义无边框窗口等桌面特性
+- Android 端仅实现 WebView 宿主、账户、API Key、语音输入、拍照/相册/文件、外部分享接收、会话置顶、下载与基础返回手势；没有 Windows 托盘、自定义无边框窗口等桌面特性
+- 会话置顶目前支持单条操作；官方 App 的多选批量置顶/删除尚未实现
+- 官方 App 的实时语音通话、消息长按菜单（赞/踩/分享/反馈）、原生 TTS、启动器快捷方式等能力尚未实现
 
 ## 许可
 

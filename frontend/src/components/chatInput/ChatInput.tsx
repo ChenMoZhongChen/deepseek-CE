@@ -28,8 +28,12 @@ import { DragMask, useFileDrop } from './DragMask.js'
 import { showToast } from '../base/toastState.js'
 import { ACCEPT, useUploads } from '../../services/attachments.js'
 import { DraftAttachments } from './DraftAttachments.js'
+import { VoiceButton } from './VoiceButton.js'
+import { useVoiceInput } from './useVoiceInput.js'
 import { useTranslate } from '../../i18n/index.js'
 import styles from './ChatInput.module.css'
+
+const isIosSafari = typeof navigator !== 'undefined' && /iP(ad|hone|od)/.test(navigator.userAgent)
 
 /** 输入框：自适应高度的文本框 + 文件 + 深度思考与智能搜索开关 + 语音输入 + 发送 / 停止 */
 export const ChatInput = memo(function ChatInput({ sessionId }: { sessionId: string | null }) {
@@ -49,6 +53,8 @@ const Input = ({ sessionId }: { sessionId: string | null }) => {
   const thinking = useSettings((state) => state.thinking)
   const importingHistory = useChatStore((state) => state.importingHistory)
   const isMobile = useIsMobile()
+  const isAndroid = typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent)
+  const voice = useVoiceInput((text) => setText(text))
   const search = useSettings((state) => state.search)
   const fileInputRef = useRef<HTMLInputElement>(null)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
@@ -113,6 +119,7 @@ const Input = ({ sessionId }: { sessionId: string | null }) => {
       return
     }
     stopReadAloud()
+    voice.cancel()
     if (isMobile) {
       textareaRef.current?.blur()
     } else {
@@ -143,7 +150,7 @@ const Input = ({ sessionId }: { sessionId: string | null }) => {
           onChange={(event) => setText(event.target.value)}
           onMouseDown={(event) => {
             // 首次点击时手动聚焦，避免 Safari 把整个页面滚到输入框位置。
-            if (isMobile && event.button === 0 && document.activeElement !== event.currentTarget) {
+            if (isMobile && isIosSafari && event.button === 0 && document.activeElement !== event.currentTarget) {
               event.preventDefault()
               event.currentTarget.focus({ preventScroll: true })
             }
@@ -214,6 +221,16 @@ const Input = ({ sessionId }: { sessionId: string | null }) => {
               event.target.value = ''
             }}
           />
+          {isAndroid ? (
+            <VoiceButton
+              status={voice.status}
+              seconds={voice.seconds}
+              disabled={!voice.available || importingHistory}
+              onClick={() => {
+                void voice.toggle()
+              }}
+            />
+          ) : null}
           {streaming && sessionId ? (
             <button
               type="button"

@@ -17,3 +17,9 @@ export const showToast = (message: LinkedMessage | string) => {
   const duration = typeof message !== 'string' && message.link ? LINK_DURATION : DURATION
   timer = window.setTimeout(() => useToast.setState({ message: null }), duration)
 }
+
+// Android WebView 桥接层收到外部分享后复用这里的顶部提示，避免原生底部 Toast 遮挡输入框。
+if (typeof window !== 'undefined') {
+  const host = window as typeof window & { __dsShowToast?: (message: string) => void }
+  host.__dsShowToast = showToast
+}

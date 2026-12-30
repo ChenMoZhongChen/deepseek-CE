@@ -1,4 +1,4 @@
-package com.chenmozhongchen.deepseekce;
+package com.cn.xjoffice.app.android;
 
 import android.content.Context;
 import android.content.SharedPreferences;

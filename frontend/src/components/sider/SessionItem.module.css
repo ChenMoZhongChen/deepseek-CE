@@ -30,6 +30,19 @@
   }
 }
 
+.pinIcon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  margin-right: 6px;
+  opacity: 0.72;
+}
+
+.pinIcon svg {
+  width: 13px;
+  height: 13px;
+}
+
 .title {
   flex: 1;
   min-width: 0;

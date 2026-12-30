@@ -23,3 +23,9 @@ export const ensureApiKey = () => {
   openSettings('data')
   return false
 }
+
+// Android WebView 收到文件分享但尚未配置 API Key 时，bridge.js 通过此入口打开设置并切到数据管理。
+if (typeof window !== 'undefined') {
+  const host = window as typeof window & { __dsOpenSettings?: (section: SettingsSection) => void }
+  host.__dsOpenSettings = openSettings
+}

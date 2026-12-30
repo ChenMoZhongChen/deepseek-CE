@@ -1,7 +1,13 @@
-package com.chenmozhongchen.deepseekce;
+package com.cn.xjoffice.app.android;
 
+import android.content.ContentValues;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.net.Uri;
+import android.os.Environment;
+import android.provider.MediaStore;
+import android.util.Base64;
+import android.widget.Toast;
 import android.util.Log;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
@@ -14,6 +20,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
@@ -29,6 +36,8 @@ public final class Bridge {
     private final WebView webView;
     private final SecureStore secure;
     private final SharedPreferences profile;
+    private Uri pendingDownloadUri;
+    private OutputStream pendingDownloadStream;
 
     public Bridge(MainActivity activity, WebView webView, SecureStore secure) {
         this.activity = activity;
@@ -53,6 +62,19 @@ public final class Bridge {
     }
 
     @JavascriptInterface
+    public void toast(final String message) {
+        if (message == null || message.isEmpty()) {
+            return;
+        }
+        activity.runOnUiThread(() -> {
+            Toast toast = Toast.makeText(activity, message, Toast.LENGTH_SHORT);
+            // 分享反馈放顶部，避免默认底部 Toast 盖住输入框按钮
+            toast.setGravity(android.view.Gravity.TOP | android.view.Gravity.CENTER_HORIZONTAL, 0, 150);
+            toast.show();
+        });
+    }
+
+    @JavascriptInterface
     public void postMessage(String json) {
         try {
             JSONObject message = new JSONObject(json);
@@ -63,6 +85,69 @@ public final class Bridge {
         } catch (Exception error) {
             Log.w(TAG, "postMessage parse failed", error);
         }
+    }
+
+    @JavascriptInterface
+    public void beginFile(String name, String mime) {
+        cancelFile();
+        try {
+            String safeName = (name == null || name.trim().isEmpty() ? "download" : name.trim())
+                    .replaceAll("[\\\\/:*?\"<>|]", "_");
+            ContentValues values = new ContentValues();
+            values.put(MediaStore.Downloads.DISPLAY_NAME, safeName);
+            values.put(MediaStore.Downloads.MIME_TYPE, mime == null || mime.isEmpty() ? "application/octet-stream" : mime);
+            values.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/DeepSeek CE");
+            values.put(MediaStore.Downloads.IS_PENDING, 1);
+            pendingDownloadUri = activity.getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
+            if (pendingDownloadUri != null) {
+                pendingDownloadStream = activity.getContentResolver().openOutputStream(pendingDownloadUri);
+            }
+        } catch (Exception error) {
+            Log.w(TAG, "beginFile failed", error);
+            cancelFile();
+        }
+    }
+
+    @JavascriptInterface
+    public void appendFileChunk(String base64) {
+        if (pendingDownloadStream == null) return;
+        try {
+            pendingDownloadStream.write(Base64.decode(base64, Base64.DEFAULT));
+        } catch (Exception error) {
+            Log.w(TAG, "appendFileChunk failed", error);
+            cancelFile();
+        }
+    }
+
+    @JavascriptInterface
+    public void finishFile() {
+        Uri uri = pendingDownloadUri;
+        try {
+            if (pendingDownloadStream != null) pendingDownloadStream.close();
+            if (uri != null) {
+                ContentValues values = new ContentValues();
+                values.put(MediaStore.Downloads.IS_PENDING, 0);
+                activity.getContentResolver().update(uri, values, null, null);
+                activity.runOnUiThread(() -> Toast.makeText(activity, "已保存到 下载/DeepSeek CE", Toast.LENGTH_SHORT).show());
+            }
+        } catch (Exception error) {
+            Log.w(TAG, "finishFile failed", error);
+        } finally {
+            pendingDownloadUri = null;
+            pendingDownloadStream = null;
+        }
+    }
+
+    @JavascriptInterface
+    public void cancelFile() {
+        try {
+            if (pendingDownloadStream != null) pendingDownloadStream.close();
+        } catch (Exception ignored) {}
+        pendingDownloadStream = null;
+        if (pendingDownloadUri != null) {
+            try { activity.getContentResolver().delete(pendingDownloadUri, null, null); } catch (Exception ignored) {}
+        }
+        pendingDownloadUri = null;
     }
 
     private void handle(String type, String id, JSONObject payload) {

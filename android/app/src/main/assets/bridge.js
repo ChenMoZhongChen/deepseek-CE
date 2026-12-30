@@ -178,6 +178,280 @@
     tick();
   };
 
+  const saveBlobFile = async (blob, name) => {
+    try {
+      const buffer = await blob.arrayBuffer();
+      const bytes = new Uint8Array(buffer);
+      const chunkSize = 128 * 1024;
+      window.DsNative.beginFile(name || 'download', blob.type || 'application/octet-stream');
+      for (let offset = 0; offset < bytes.length; offset += chunkSize) {
+        const slice = bytes.subarray(offset, Math.min(offset + chunkSize, bytes.length));
+        let binary = '';
+        for (let i = 0; i < slice.length; i += 1) binary += String.fromCharCode(slice[i]);
+        window.DsNative.appendFileChunk(btoa(binary));
+      }
+      window.DsNative.finishFile();
+    } catch (error) {
+      try { window.DsNative.cancelFile(); } catch (ignored) {}
+      post('app.log', { message: 'save blob failed: ' + error });
+    }
+  };
+
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!target || !target.closest) return;
+    const anchor = target.closest('a[download]');
+    if (!anchor) return;
+    const href = anchor.getAttribute('href') || '';
+    if (!href.startsWith('blob:')) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const name = anchor.getAttribute('download') || 'download';
+    fetch(href).then((response) => response.blob()).then((blob) => saveBlobFile(blob, name)).catch(() => {});
+  }, true);
+
+  // 导出历史等场景会用未挂载到 DOM 的 <a download> 触发下载，document 捕获不到，这里补上。
+  try {
+    if (window.HTMLAnchorElement && !window.__dsDownloadClickPatched) {
+      window.__dsDownloadClickPatched = true;
+      const nativeClick = HTMLAnchorElement.prototype.click;
+      HTMLAnchorElement.prototype.click = function () {
+        try {
+          if (this.hasAttribute('download')) {
+            const href = this.getAttribute('href') || '';
+            if (href.startsWith('blob:')) {
+              const name = this.getAttribute('download') || 'download';
+              fetch(href).then((response) => response.blob()).then((blob) => saveBlobFile(blob, name)).catch(() => {});
+              return;
+            }
+          }
+        } catch (error) {}
+        return nativeClick.apply(this, arguments);
+      };
+    }
+  } catch (error) {}
+
+  let edgeTouch = null;
+  document.addEventListener('touchstart', (event) => {
+    if (event.touches.length === 1) {
+      edgeTouch = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+    }
+  }, { passive: true });
+  document.addEventListener('touchend', (event) => {
+    if (!edgeTouch || event.changedTouches.length === 0) { edgeTouch = null; return; }
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - edgeTouch.x;
+    const dy = touch.clientY - edgeTouch.y;
+    const startX = edgeTouch.x;
+    edgeTouch = null;
+    if (Math.abs(dx) < 70 || Math.abs(dy) > 45) return;
+    if (dx > 0 && startX < 32) {
+      if (!document.querySelector('[class*="drawerMask"]')) {
+        const openButton = document.querySelector('button[aria-label="打开边栏"], button[aria-label="Open sidebar"]');
+        if (openButton) openButton.click();
+      }
+    } else if (dx < 0) {
+      const mask = document.querySelector('[class*="drawerMask"]');
+      if (mask) mask.click();
+    }
+  }, { passive: true });
+
+  window.__dsAndroidBack = () => {
+    try {
+      if (document.querySelector('[role="dialog"][aria-modal="true"]') || document.querySelector('[role="menu"]')) {
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        return true;
+      }
+      const mask = document.querySelector('[class*="drawerMask"]');
+      if (mask) { mask.click(); return true; }
+    } catch (error) {}
+    return false;
+  };
+
+  // 外部分享：MainActivity 将文本和文件交给这里，文件走与「选择文件」相同的草稿/上传链路。
+  const shareQueue = [];
+  let shareBusy = false;
+  const shareWait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+  const shareComposer = () => {
+    const textarea = document.querySelector('textarea');
+    if (!textarea || textarea.disabled) return null;
+    const wrapper = textarea.parentElement && textarea.parentElement.parentElement;
+    let input = wrapper ? wrapper.querySelector('input[type="file"]') : null;
+    if (!input) input = document.querySelector('input[type="file"][multiple]');
+    return { textarea: textarea, input: input };
+  };
+
+  const countDraftFiles = () => {
+    const textarea = document.querySelector('textarea');
+    if (!textarea) return 0;
+    const root = textarea.parentElement && textarea.parentElement.parentElement;
+    if (!root) return 0;
+    return root.querySelectorAll('[class*="attachments-"] > *').length;
+  };
+
+  const shareHasKey = () => {
+    try { return !!native.getApiKey(); } catch (error) { return false; }
+  };
+
+  const shareReady = (needsKey) => !!shareComposer() && (!needsKey || shareHasKey());
+
+  const setComposerText = (textarea, value) => {
+    try {
+      const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set;
+      setter.call(textarea, value);
+      textarea.dispatchEvent(new Event('input', { bubbles: true }));
+      return true;
+    } catch (error) {
+      post('app.log', { message: 'share set text failed: ' + error });
+      return false;
+    }
+  };
+
+  const shareTransfer = (files) => {
+    const transfer = new DataTransfer();
+    for (const file of files) transfer.items.add(file);
+    return transfer;
+  };
+
+  const attachSharedFiles = (files) => {
+    const composer = shareComposer();
+    if (!composer || !composer.input) return false;
+    try {
+      // 与用户在选择器里选中文件等效：给隐藏 file input 赋 FileList 并触发 change。
+      composer.input.files = shareTransfer(files).files;
+      composer.input.dispatchEvent(new Event('change', { bubbles: true }));
+      return true;
+    } catch (error) {
+      post('app.log', { message: 'share attach input failed: ' + error });
+      try {
+        document.dispatchEvent(new DragEvent('drop', { dataTransfer: shareTransfer(files), bubbles: true, cancelable: true }));
+        return true;
+      } catch (dropError) {
+        post('app.log', { message: 'share attach drop failed: ' + dropError });
+        return false;
+      }
+    }
+  };
+
+  const readSharedFiles = async (items) => {
+    const files = [];
+    let failed = 0;
+    for (const item of items || []) {
+      try {
+        const response = await fetch(item.url, { cache: 'no-store' });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const blob = await response.blob();
+        files.push(new File([blob], item.name || 'shared', { type: item.mime || blob.type || 'application/octet-stream' }));
+      } catch (error) {
+        failed += 1;
+        post('app.log', { message: 'share read failed: ' + (item && item.name) + ' ' + error });
+        try { window.DsNative.toast('读取分享文件失败：' + ((item && item.name) || '')); } catch (ignored) {}
+      }
+    }
+    return { files: files, failed: failed };
+  };
+
+  const shareToast = (message) => {
+    try {
+      if (typeof window.__dsShowToast === 'function') {
+        window.__dsShowToast(message);
+        return;
+      }
+    } catch (error) {}
+    try { window.DsNative.toast(message); } catch (error) {}
+  };
+
+  const applyShare = async (job) => {
+    const read = await job.files;
+    const files = read.files;
+    const failed = read.failed;
+    const text = typeof job.text === 'string' ? job.text : '';
+    const needsKey = files.length > 0;
+    if (files.length === 0 && !text.trim()) {
+      post('app.log', { message: 'share empty: failed=' + failed });
+      return;
+    }
+    let keyPrompted = false;
+    // 没有 API Key 时先等用户完成设置，避免附件被 ensureApiKey 拦截后丢失。
+    while (!shareReady(needsKey)) {
+      if (needsKey && !keyPrompted && shareComposer()) {
+        keyPrompted = true;
+        try { if (window.__dsOpenSettings) window.__dsOpenSettings('data'); } catch (error) {}
+        shareToast('请先填写 API Key，分享的文件会自动加入输入框');
+      }
+      await shareWait(300);
+    }
+    await shareWait(300);
+    const composer = shareComposer();
+    if (!composer) {
+      post('app.log', { message: 'share composer unavailable' });
+      return;
+    }
+    let accepted = 0;
+    if (files.length > 0) {
+      const before = countDraftFiles();
+      attachSharedFiles(files);
+      for (let i = 0; i < 12; i += 1) {
+        await shareWait(100);
+        const now = countDraftFiles();
+        if (now > before) {
+          accepted = Math.min(files.length, now - before);
+          if (now >= before + files.length) break;
+        }
+      }
+      post('app.log', { message: 'share attach: accepted=' + accepted + ' of ' + files.length });
+    }
+    if (text.trim()) {
+      const target = shareComposer() || composer;
+      const current = target.textarea.value || '';
+      const next = current.trim() ? current.replace(/\s+$/, '') + '\n' + text : text;
+      setComposerText(target.textarea, next);
+    }
+    let message = '';
+    if (accepted > 0 && text.trim()) {
+      message = '已添加 ' + accepted + ' 个分享文件和分享文本到输入框';
+    } else if (accepted > 0) {
+      message = '已添加 ' + accepted + ' 个分享文件到输入框';
+    } else if (text.trim()) {
+      message = '已填入分享文本';
+    }
+    const notes = [];
+    if (files.length - accepted > 0) notes.push((files.length - accepted) + ' 个文件未添加');
+    if (failed > 0) notes.push(failed + ' 个文件读取失败');
+    if (message && notes.length > 0) message += '；' + notes.join('，');
+    if (message) shareToast(message);
+    post('app.log', { message: 'share applied: accepted=' + accepted + '/' + files.length + ' failed=' + failed + ' text=' + (text ? 'yes' : 'no') });
+  };
+
+  const pumpShare = async () => {
+    if (shareBusy) return;
+    shareBusy = true;
+    try {
+      while (shareQueue.length > 0) {
+        await applyShare(shareQueue[0]);
+        shareQueue.shift();
+      }
+    } catch (error) {
+      post('app.log', { message: 'share pump failed: ' + error });
+      shareQueue.shift();
+    } finally {
+      shareBusy = false;
+    }
+    if (shareQueue.length > 0) pumpShare();
+  };
+
+  window.__dsReceiveShare = (raw) => {
+    let data;
+    try { data = typeof raw === 'string' ? JSON.parse(raw) : raw; } catch (error) { return false; }
+    if (!data || typeof data !== 'object') return false;
+    // 立即开始读取文件内容，避免原生侧后续分享覆盖 URI 映射；排队等待应用就绪后再注入。
+    const job = { text: typeof data.text === 'string' ? data.text : '', files: readSharedFiles(data.files) };
+    shareQueue.push(job);
+    pumpShare();
+    return true;
+  };
+
   const mount = () => {
     try { mountPlatform(); } catch (error) {}
   };
