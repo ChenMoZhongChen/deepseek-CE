@@ -34,7 +34,9 @@ import { Select } from '../base/Select.js'
 import { showToast } from '../base/toastState.js'
 import { ApiKeyConfirm, ApiKeyField, useApiKeyEditor } from './ApiKeyField.js'
 import { AccountPanel } from './AccountPanel.js'
+import { LanSyncDialog } from './LanSyncDialog.js'
 import { closeSettings, openSettings, useSettingsDialog, type SettingsSection } from './settingsDialogState.js'
+import { isSyncBridgeAvailable } from '../../services/sync/lanBridge.js'
 import styles from './Settings.module.css'
 
 /**
@@ -75,7 +77,11 @@ const SettingsContent = () => {
   const historyImport = useHistoryImport()
   const historyDelete = useHistoryDelete()
   const replacingHistory = useChatStore((state) => state.importingHistory)
+  const streaming = useChatStore((state) => Object.keys(state.streaming).length > 0)
   const historyBusy = historyImport.busy || historyDelete.busy || replacingHistory
+  const [syncOpen, setSyncOpen] = useState(false)
+  const syncAvailable = isSyncBridgeAvailable()
+  const syncDisabled = historyBusy || streaming
   return (
     <>
       <Modal
@@ -119,6 +125,24 @@ const SettingsContent = () => {
               <ApiKeyField editor={apiKeyEditor} />
               <ImportHistory historyImport={historyImport} disabled={historyBusy} />
               <ExportHistory disabled={historyBusy} />
+              {syncAvailable ? (
+                <SettingCell
+                  label={t('lanSync')}
+                  description={t('lanSyncDescription')}
+                  status={null}
+                  action={
+                    <Button
+                      variant="outlined"
+                      size="m"
+                      className={styles.cellButton}
+                      disabled={syncDisabled}
+                      onClick={() => setSyncOpen(true)}
+                    >
+                      {t('lanSyncStart')}
+                    </Button>
+                  }
+                />
+              ) : null}
               <SettingCell
                 label={t('deleteAllSessions')}
                 status={null}
@@ -141,6 +165,7 @@ const SettingsContent = () => {
       </Modal>
       {historyImport.file ? <ImportConfirm historyImport={historyImport} /> : null}
       {historyDelete.opened ? <DeleteAllConfirm historyDelete={historyDelete} /> : null}
+      {syncOpen ? <LanSyncDialog onClose={() => setSyncOpen(false)} /> : null}
     </>
   )
 }

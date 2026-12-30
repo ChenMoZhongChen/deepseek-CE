@@ -133,6 +133,7 @@ export const setSessionPinned = async (id: string, pinned: boolean): Promise<voi
         const session = await sessions.get(id)
         if (session) {
           session.pinned = pinned
+          session.pinnedAt = Date.now()
           await sessions.put(session)
           await tx.objectStore('sessionSummaries').put(storedSummary(session))
         }
@@ -143,6 +144,81 @@ export const setSessionPinned = async (id: string, pinned: boolean): Promise<voi
     })(),
     tx.done,
   ])
+}
+
+/** 同步包附件写入：已存在同 ID 原件时保留本地版本。 */
+export const importSyncFile = async (id: string, blob: Blob): Promise<boolean> => {
+  const database = await getDB()
+  if (await database.get('files', id)) {
+    return false
+  }
+  await database.put('files', { id, blob })
+  return true
+}
+
+export type SyncMergeCounts = { added: number; updated: number; skipped: number }
+
+/**
+ * 合并另一台设备同步来的会话：
+ * - 同一会话取 updatedAt 较新的内容（时间相同取消息更多者）；
+ * - 置顶状态按 pinnedAt 取较新，缺少时间时置顶取并集；
+ * - 仅新增/更新，不删除本机会话。
+ */
+export const mergeSyncSessions = async (incoming: Session[]): Promise<SyncMergeCounts> => {
+  const counts: SyncMergeCounts = { added: 0, updated: 0, skipped: 0 }
+  const tx = (await getDB()).transaction(['sessions', 'sessionSummaries'], 'readwrite')
+  await Promise.all([
+    (async () => {
+      try {
+        const sessions = tx.objectStore('sessions')
+        const summaries = tx.objectStore('sessionSummaries')
+        for (const remote of incoming) {
+          const existing = await sessions.get(remote.id)
+          if (!existing) {
+            await sessions.put(remote)
+            await summaries.put(storedSummary(remote))
+            counts.added += 1
+            continue
+          }
+          const remotePinAt = typeof remote.pinnedAt === 'number' ? remote.pinnedAt : 0
+          const localPinAt = typeof existing.pinnedAt === 'number' ? existing.pinnedAt : 0
+          const remotePinned = remote.pinned === true
+          const localPinned = existing.pinned === true
+          const takeContent =
+            remote.updatedAt > existing.updatedAt ||
+            (remote.updatedAt === existing.updatedAt &&
+              remote.messages.length > existing.messages.length)
+          let pinned = localPinned
+          let pinnedAt = localPinAt
+          if (remotePinAt > localPinAt) {
+            pinned = remotePinned
+            pinnedAt = remotePinAt
+          } else if (remotePinAt === localPinAt && remotePinned) {
+            // 旧数据没有置顶时间时按并集处理，避免把置顶状态同步丢
+            pinned = true
+          }
+          const merged: Session = {
+            ...(takeContent ? remote : existing),
+            pinned,
+            ...(pinnedAt > 0 ? { pinnedAt } : { pinnedAt: undefined }),
+          }
+          const pinChanged = merged.pinned !== localPinned || (merged.pinnedAt ?? 0) !== localPinAt
+          if (!takeContent && !pinChanged) {
+            counts.skipped += 1
+            continue
+          }
+          await sessions.put(merged)
+          await summaries.put(storedSummary(merged))
+          counts.updated += 1
+        }
+      } catch (error) {
+        abortTransaction(tx)
+        throw error
+      }
+    })(),
+    tx.done,
+  ])
+  return counts
 }
 
 /** 删除会话，仅清理已无会话引用的本地原件；远端文件不删。 */

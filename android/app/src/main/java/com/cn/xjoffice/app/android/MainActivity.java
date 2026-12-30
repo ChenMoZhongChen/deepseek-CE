@@ -50,11 +50,12 @@ public class MainActivity extends Activity {
     private static final int REQUEST_FILE = 1001;
 
     private WebView webView;
+    private Bridge bridge;
     private ValueCallback<Uri[]> fileCallback;
     private PermissionRequest pendingPermissionRequest;
     private Uri pendingCameraUri;
     private int pendingPickMode = 0;
-    private static final int REQUEST_AUDIO = 1002;
+    private static final int REQUEST_WEB_MEDIA = 1002;
 
     /** 从其他 App 分享进来的文件；URL 通过 /shared/<index> 提供给页面读取。 */
     private static final class SharedFile {
@@ -112,7 +113,8 @@ public class MainActivity extends Activity {
         }
 
         SecureStore secure = new SecureStore(this);
-        webView.addJavascriptInterface(new Bridge(this, webView, secure), "DsNative");
+        bridge = new Bridge(this, webView, secure);
+        webView.addJavascriptInterface(bridge, "DsNative");
         webView.setWebViewClient(new AssetClient());
         webView.setWebChromeClient(new ChromeClient());
         handleShareIntent(getIntent());
@@ -343,6 +345,9 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        if (bridge != null) {
+            bridge.shutdown();
+        }
         if (webView != null) {
             webView.removeJavascriptInterface("DsNative");
             webView.destroy();
@@ -446,13 +451,26 @@ public class MainActivity extends Activity {
         @Override
         public void onPermissionRequest(PermissionRequest request) {
             runOnUiThread(() -> {
+                if (!currentUrl().startsWith("https://app.deepseek/")) {
+                    request.deny();
+                    return;
+                }
                 boolean needAudio = false;
+                boolean needVideo = false;
                 for (String resource : request.getResources()) {
                     if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(resource)) needAudio = true;
+                    if (PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(resource)) needVideo = true;
                 }
+                ArrayList<String> missing = new ArrayList<>();
                 if (needAudio && checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+                    missing.add(Manifest.permission.RECORD_AUDIO);
+                }
+                if (needVideo && checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+                    missing.add(Manifest.permission.CAMERA);
+                }
+                if (!missing.isEmpty()) {
                     pendingPermissionRequest = request;
-                    requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, REQUEST_AUDIO);
+                    requestPermissions(missing.toArray(new String[0]), REQUEST_WEB_MEDIA);
                     return;
                 }
                 request.grant(request.getResources());
@@ -475,6 +493,27 @@ public class MainActivity extends Activity {
             if (fileCallback != null) fileCallback.onReceiveValue(null);
             fileCallback = callback;
             final boolean allowMultiple = params != null && params.getMode() == FileChooserParams.MODE_OPEN_MULTIPLE;
+            final String[] acceptTypes = params != null ? params.getAcceptTypes() : null;
+            final boolean imageOnly = params != null && params.getMode() == FileChooserParams.MODE_OPEN &&
+                    acceptTypes != null && acceptTypes.length == 1 &&
+                    acceptTypes[0] != null && "image/*".equalsIgnoreCase(acceptTypes[0].trim());
+            if (imageOnly) {
+                // 仅选择图片（如识别相册里的同步二维码）：直接打开相册/图片选择器，不再弹上传类型选择。
+                pendingPickMode = 2;
+                try {
+                    Intent pick = new Intent(Intent.ACTION_GET_CONTENT);
+                    pick.addCategory(Intent.CATEGORY_OPENABLE);
+                    pick.setType("image/*");
+                    startActivityForResult(Intent.createChooser(pick, "选择二维码图片"), REQUEST_FILE);
+                } catch (Exception error) {
+                    Toast.makeText(MainActivity.this, "无法打开相册：" + error.getMessage(), Toast.LENGTH_SHORT).show();
+                    if (fileCallback != null) {
+                        fileCallback.onReceiveValue(null);
+                        fileCallback = null;
+                    }
+                }
+                return true;
+            }
             final String[] options = new String[]{"拍照", "相册", "文件"};
             new AlertDialog.Builder(MainActivity.this)
                     .setTitle("上传")
@@ -534,10 +573,17 @@ public class MainActivity extends Activity {
     @Override
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        if (requestCode == REQUEST_AUDIO && pendingPermissionRequest != null) {
+        if (requestCode == REQUEST_WEB_MEDIA && pendingPermissionRequest != null) {
             PermissionRequest request = pendingPermissionRequest;
             pendingPermissionRequest = null;
-            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+            boolean allGranted = grantResults.length > 0;
+            for (int result : grantResults) {
+                if (result != PackageManager.PERMISSION_GRANTED) {
+                    allGranted = false;
+                    break;
+                }
+            }
+            if (allGranted) {
                 request.grant(request.getResources());
             } else {
                 request.deny();

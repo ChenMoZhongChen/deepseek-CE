@@ -16,19 +16,19 @@
 
 ## 2. 前端生产依赖
 
-`frontend/` 的生产依赖共 209 个包，许可分布：
+`frontend/` 的生产依赖共 211 个包，许可分布：
 
 | 许可 | 数量 |
 | --- | --- |
-| MIT | 162 |
+| MIT | 163 |
 | ISC | 33 |
-| Apache-2.0 | 6 |
+| Apache-2.0 | 7 |
 | BSD-3-Clause | 6 |
 | MPL-2.0 OR Apache-2.0 | 1（dompurify，按 Apache-2.0 使用） |
 | Unlicense | 1 |
 
 - 完整清单（包名、版本、许可）：`licenses/frontend-licenses.json`
-- 主要直接依赖：React / ReactDOM（MIT）、zustand（MIT）、clsx（MIT）、idb（ISC）、fflate（MIT）、KaTeX（MIT）、Mermaid（MIT）、PrismJS（MIT）、micromark / mdast 系列（MIT）
+- 主要直接依赖：React / ReactDOM（MIT）、zustand（MIT）、clsx（MIT）、idb（ISC）、fflate（MIT）、KaTeX（MIT）、Mermaid（MIT）、PrismJS（MIT）、micromark / mdast 系列（MIT）、jsqr（Apache-2.0，扫码识别）、qrcode-generator（MIT，二维码生成）
 - 对应许可原文：`licenses/MIT.txt`、`ISC.txt`、`Apache-2.0.txt`、`BSD-3-Clause.txt`、`MPL-2.0.txt`、`Unlicense.txt`
 
 重新生成清单：

@@ -59,6 +59,10 @@ const Input = ({ sessionId }: { sessionId: string | null }) => {
   const fileInputRef = useRef<HTMLInputElement>(null)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const togglesRef = useRef<HTMLDivElement>(null)
+  // 输入法组合期间不把 store 的中间值回写 DOM；某些 Windows 输入法在受控
+  // textarea 上会被 React 的 value 重写打断候选/提交。
+  const composingRef = useRef(false)
+  const compositionEndAtRef = useRef(-Infinity)
 
   useLayoutEffect(() => {
     const toggles = togglesRef.current
@@ -76,6 +80,25 @@ const Input = ({ sessionId }: { sessionId: string | null }) => {
     observer.observe(toggles)
     return () => observer.disconnect()
   }, [t])
+
+  // 输入框为非受控 DOM，store 的外部变化（语音转写、分享文本、发送后清空）在这里同步。
+  useLayoutEffect(() => {
+    const textarea = textareaRef.current
+    if (!textarea || composingRef.current) {
+      return
+    }
+    if (textarea.value !== text) {
+      textarea.value = text
+    }
+  }, [text])
+
+  /** 发送前把输入框里尚未进入 store 的内容（输入法提交、原生赋值）刷回草稿。 */
+  const flushText = () => {
+    const textarea = textareaRef.current
+    if (textarea && getDraft(sessionId).text !== textarea.value) {
+      setDraftText(sessionId, textarea.value)
+    }
+  }
 
   const acceptFiles = (files: File[]) => {
     if (files.length === 0 || useChatStore.getState().importingHistory || !ensureApiKey()) {
@@ -108,6 +131,8 @@ const Input = ({ sessionId }: { sessionId: string | null }) => {
   const canSend = !importingHistory && !streaming && draftReady
 
   const send = () => {
+    // 用输入框当前内容作为提交快照，避免 IME 提交或外部赋值尚未触发 onChange 时丢字。
+    flushText()
     if (
       useChatStore.getState().importingHistory ||
       !prepareDraftMessage(getDraft(sessionId), useUploads.getState().tasks)
@@ -146,8 +171,16 @@ const Input = ({ sessionId }: { sessionId: string | null }) => {
           // 移动端不自动聚焦，避免一打开就弹出键盘
           autoFocus={!isMobile}
           disabled={importingHistory}
-          value={text}
+          defaultValue={text}
           onChange={(event) => setText(event.target.value)}
+          onCompositionStart={() => {
+            composingRef.current = true
+          }}
+          onCompositionEnd={(event) => {
+            composingRef.current = false
+            compositionEndAtRef.current = performance.now()
+            setText(event.currentTarget.value)
+          }}
           onMouseDown={(event) => {
             // 首次点击时手动聚焦，避免 Safari 把整个页面滚到输入框位置。
             if (isMobile && isIosSafari && event.button === 0 && document.activeElement !== event.currentTarget) {
@@ -156,10 +189,22 @@ const Input = ({ sessionId }: { sessionId: string | null }) => {
             }
           }}
           onKeyDown={(event) => {
-            if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
-              event.preventDefault()
-              send()
+            if (event.key !== 'Enter' || event.shiftKey) {
+              return
             }
+            const native = event.nativeEvent
+            // 组合输入期间 Enter 用于上屏候选，不能触发发送；部分输入法不设置
+            // isComposing 而只给出 keyCode 229，或在 compositionend 之后才派发 Enter。
+            if (
+              composingRef.current ||
+              native.isComposing ||
+              native.keyCode === 229 ||
+              performance.now() - compositionEndAtRef.current < 80
+            ) {
+              return
+            }
+            event.preventDefault()
+            send()
           }}
           onPaste={(event) => {
             const files = Array.from(event.clipboardData.files)

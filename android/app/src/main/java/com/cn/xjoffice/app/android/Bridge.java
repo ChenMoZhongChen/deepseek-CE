@@ -36,6 +36,7 @@ public final class Bridge {
     private final WebView webView;
     private final SecureStore secure;
     private final SharedPreferences profile;
+    private final LanSync lanSync;
     private Uri pendingDownloadUri;
     private OutputStream pendingDownloadStream;
 
@@ -44,6 +45,7 @@ public final class Bridge {
         this.webView = webView;
         this.secure = secure;
         this.profile = activity.getSharedPreferences("dsce_profile", Context.MODE_PRIVATE);
+        this.lanSync = new LanSync(activity, (type, payload) -> reply(type, null, payload));
     }
 
     @JavascriptInterface
@@ -193,6 +195,30 @@ public final class Bridge {
                 case "app.log":
                     if (payload != null) log(payload.optString("message", ""));
                     break;
+                case "sync.host.begin":
+                    reply("sync.host.begin", id, lanSync.beginHost());
+                    break;
+                case "sync.host.chunk":
+                    if (payload != null) lanSync.appendHostChunk(payload.optString("data", ""));
+                    break;
+                case "sync.host.end":
+                    reply("sync.host.end", id, lanSync.endHost());
+                    break;
+                case "sync.join.begin":
+                    reply("sync.join.begin", id, lanSync.beginJoin());
+                    break;
+                case "sync.join.chunk":
+                    if (payload != null) lanSync.appendJoinChunk(payload.optString("data", ""));
+                    break;
+                case "sync.join.end": {
+                    String url = payload == null ? "" : payload.optString("url", "");
+                    lanSync.join(url, result -> reply("sync.join.end", id, result));
+                    break;
+                }
+                case "sync.cancel":
+                    lanSync.stopAll();
+                    reply("sync.cancel", id, new JSONObject().put("ok", true));
+                    break;
                 default:
                     break;
             }
@@ -339,5 +365,9 @@ public final class Bridge {
                 out.write(line.getBytes(StandardCharsets.UTF_8));
             }
         } catch (Exception ignored) {}
+    }
+
+    public void shutdown() {
+        lanSync.stopAll();
     }
 }

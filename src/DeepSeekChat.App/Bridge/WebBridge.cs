@@ -19,12 +19,14 @@ public sealed class WebBridge
     private readonly MainWindow _window;
     private readonly DeepSeekApi _api = new();
     private readonly Dictionary<string, CancellationTokenSource> _streams = new(StringComparer.Ordinal);
+    private readonly LanSync _lanSync;
     private readonly AppSettings _settings;
 
     public WebBridge(MainWindow window)
     {
         _window = window;
         _settings = SettingsStore.Load();
+        _lanSync = new LanSync((type, payload) => _window.PostToWeb(type, payload));
         MainWindow.Log($"bridge init: theme={_settings.Theme} key={(ApiKey is null ? "none" : "set")}");
     }
 
@@ -387,6 +389,38 @@ public sealed class WebBridge
 
                 case "app.log":
                     Log(Str(payload, "message") ?? "");
+                    break;
+
+                case "sync.host.begin":
+                    Reply(requestId, "sync.host.begin", _lanSync.BeginHost());
+                    break;
+
+                case "sync.host.chunk":
+                    _lanSync.AppendHostChunk(Str(payload, "data") ?? "");
+                    break;
+
+                case "sync.host.end":
+                    Reply(requestId, "sync.host.end", _lanSync.EndHost());
+                    break;
+
+                case "sync.join.begin":
+                    Reply(requestId, "sync.join.begin", _lanSync.BeginJoin());
+                    break;
+
+                case "sync.join.chunk":
+                    _lanSync.AppendJoinChunk(Str(payload, "data") ?? "");
+                    break;
+
+                case "sync.join.end":
+                {
+                    var result = await _lanSync.JoinAsync(Str(payload, "url") ?? "");
+                    Reply(requestId, "sync.join.end", result);
+                    break;
+                }
+
+                case "sync.cancel":
+                    _lanSync.StopAll();
+                    Reply(requestId, "sync.cancel", new Dictionary<string, object?> { ["ok"] = true });
                     break;
             }
         }
@@ -954,6 +988,9 @@ public sealed class WebBridge
         // 没有请求 id 的消息（如 app.init、session.list）也要送达页面
         _window.PostToWeb(type, payload, requestId);
     }
+
+    /// <summary>关闭窗口时停止局域网同步临时服务并清理临时包。</summary>
+    public void Shutdown() => _lanSync.StopAll();
 
     private static string? Str(JsonElement payload, string name) =>
         payload.ValueKind == JsonValueKind.Object &&

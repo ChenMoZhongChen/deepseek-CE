@@ -43,6 +43,7 @@ public partial class MainWindow : Window
         InitializeComponent();
         _options = options;
         _bridge = new WebBridge(this);
+        Closed += (_, _) => _bridge.Shutdown();
         EnsureInstalledIntegration();
         SetupTray();
         if (options.Width is > 0 && options.Height is > 0)
@@ -93,6 +94,7 @@ public partial class MainWindow : Window
 
             core.WebMessageReceived += (_, args) => _bridge.Handle(args.WebMessageAsJson);
             core.NavigationCompleted += OnNavigationCompleted;
+            core.PermissionRequested += OnPermissionRequested;
 
             await core.AddScriptToExecuteOnDocumentCreatedAsync(BuildHostScript(SecretStore.LoadApiKey()));
             core.Navigate("https://app.deepseek/index.html");
@@ -120,6 +122,22 @@ public partial class MainWindow : Window
 
         e.Handled = true;
         OpenExternal(uri.AbsoluteUri);
+    }
+
+    /// <summary>只对本应用页面放行摄像头/麦克风，不弹系统级站点权限窗口；其余请求保持默认拒绝。</summary>
+    private void OnPermissionRequested(object? sender, CoreWebView2PermissionRequestedEventArgs e)
+    {
+        if (e.PermissionKind is not (CoreWebView2PermissionKind.Camera or CoreWebView2PermissionKind.Microphone))
+        {
+            return;
+        }
+
+        var allowed = Uri.TryCreate(e.Uri, UriKind.Absolute, out var uri) &&
+            uri.Scheme == Uri.UriSchemeHttps &&
+            string.Equals(uri.Host, "app.deepseek", StringComparison.OrdinalIgnoreCase);
+        e.State = allowed ? CoreWebView2PermissionState.Allow : CoreWebView2PermissionState.Deny;
+        e.Handled = true;
+        Log($"web permission {e.PermissionKind}: {(allowed ? "allow" : "deny")}");
     }
 
     private void OpenExternal(string url)
@@ -1005,6 +1023,7 @@ public partial class MainWindow : Window
 
         ReleaseCapture();
         SendMessage(Handle, WmNcLButtonDown, HtCaption, IntPtr.Zero);
+        RestoreWebFocusAfterWindowMove();
     }
 
     public void StartResize(int hitTest)
@@ -1016,6 +1035,30 @@ public partial class MainWindow : Window
 
         ReleaseCapture();
         SendMessage(Handle, WmNcLButtonDown, hitTest, IntPtr.Zero);
+        RestoreWebFocusAfterWindowMove();
+    }
+
+    /// <summary>
+    /// 拖动/缩放会让系统接管鼠标捕获，个别输入法的 TSF 上下文会因此丢失焦点。
+    /// 等系统移动循环结束后重新聚焦 WebView，让输入法重新挂到页面输入框上。
+    /// </summary>
+    private void RestoreWebFocusAfterWindowMove()
+    {
+        Dispatcher.BeginInvoke(new Action(() =>
+        {
+            try
+            {
+                if (!IsActive)
+                {
+                    Activate();
+                }
+                Web.Focus();
+            }
+            catch
+            {
+                // 窗口关闭或 WebView2 尚未就绪时忽略
+            }
+        }), System.Windows.Threading.DispatcherPriority.Input);
     }
 
     private IntPtr Handle => new WindowInteropHelper(this).Handle;

@@ -21,6 +21,7 @@
     "clsx": "2.1.1",
     "fflate": "0.8.3",
     "idb": "8.0.3",
+    "jsqr": "^1.4.0",
     "katex": "0.16.22",
     "mdast-util-find-and-replace": "3.0.2",
     "mdast-util-from-markdown": "2.0.3",
@@ -30,6 +31,7 @@
     "micromark-extension-gfm": "3.0.0",
     "micromark-extension-llm-math": "3.1.0",
     "prismjs": "1.30.0",
+    "qrcode-generator": "^2.0.4",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "zustand": "4.4.7"

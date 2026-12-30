@@ -19,10 +19,12 @@ Windows 与 Android 桌面/移动客户端，非官方项目。
 - 用量查询 / 充值：在应用内打开 DeepSeek 平台页面，顶部提供返回栏
 - API Key：DPAPI 加密保存在本机，支持修改、复制并清空
 - 聊天记录：demo 自带 IndexedDB 持久化
-- 会话置顶：左侧会话列表菜单支持「置顶 / 取消置顶」，置顶会话固定在最上方「置顶」分组；Windows 与 Android 各自保存在本机，不跨设备同步
+- 会话置顶：左侧会话列表菜单支持「置顶 / 取消置顶」，置顶会话固定在最上方「置顶」分组；Windows 与 Android 各自保存在本机，也会随「扫码同步」按修改时间合并置顶状态
+- 扫码同步（Windows + Android）：设置 → 数据管理 → 扫码同步。两台设备只要能互相访问（同一 WLAN/LAN、USB 网络共享、VPN 等），一端显示二维码（可切换本机多个可用地址），另一端摄像头扫码、从相册选择二维码图片或手动输入地址，即可双向合并聊天记录与本地附件；同一会话保留更新时间较新的内容，置顶状态取较新修改；不传输 API Key 和设置
+- 聊天输入框：改用非受控 textarea 并处理 IME 组合输入（组合期间 Enter 不误发送，提交后才发送），Windows 拖动/缩放窗口后恢复 WebView 输入焦点，修复部分输入法在 WebView2 中无法输入的问题
 - 系统托盘图标与菜单
 - 安装程序 / 卸载程序：深色 WPF 界面，可选保留聊天记录，卸载后校验残留
-- Android 10+：同一套 chat-demo、Keystore 加密 API Key、平台登录页、语音输入、拍照/相册/文件、外部分享接收、会话置顶
+- Android 10+：同一套 chat-demo、Keystore 加密 API Key、平台登录页、语音输入、拍照/相册/文件、外部分享接收、会话置顶、扫码同步与相册识别二维码
 
 ![账户管理](docs/screenshots/account.png)
 
@@ -34,6 +36,10 @@ Windows 与 Android 桌面/移动客户端，非官方项目。
 
 ![Android 会话置顶](docs/screenshots/android-pin.png)
 
+![Windows 扫码同步](docs/screenshots/windows-sync.png)
+
+![Android 扫码同步](docs/screenshots/android-sync.png)
+
 ## 技术架构
 
 | 层 | 说明 |
@@ -44,6 +50,7 @@ Windows 与 Android 桌面/移动客户端，非官方项目。
 | Android 宿主 | 原生 Java + WebView，拦截 `https://app.deepseek` 提供本地 demo 资源 |
 | 流式 | demo 自己的 SSE 解析 + `requestAnimationFrame` 合帧 |
 | 数据 | WebView2 IndexedDB / localStorage，位于 `data/webview2` |
+| 扫码同步 | 前端把会话与本地附件打成同步 ZIP（最多 512MB），原生层通过临时 HTTP 服务与随机令牌直连传输，不经过服务器；同一会话按更新时间、置顶状态按置顶修改时间合并 |
 | API Key（Windows） | DPAPI 加密的 `data/apikey.bin`，启动时注入脚本覆盖 `Storage`，不写入 localStorage |
 | API Key（Android） | Android Keystore AES-GCM 加密保存，注入脚本覆盖 `Storage` |
 | 安装 | 自包含单文件安装程序，内嵌应用与卸载器 |
@@ -120,7 +127,7 @@ release/DeepSeekCE-android-0.1.0.apk
 ```
 
 - 包名：`com.cn.xjoffice.app.android`
-- SHA-256：`ECE1521EC6BBE971B49E9771E8F161C32AD9E6CDCDA5AF1E6CA27C0090456607`
+- SHA-256：`ADA2376561024848A3C487A3B74BE770F273D32D704C11B9CA18BD71E04150CE`
 - 签名密钥保存在本地 `K:\keys\deepseek_ce.jks`，不随仓库分发；重新构建 release APK 时请使用同一密钥，否则无法覆盖安装
 
 Android 端说明：
@@ -135,6 +142,8 @@ Android 端说明：
 - 附件面板：拍照 / 相册 / 文件
 - 外部分享接收：系统分享面板中的文本、单个/多个文件会加入当前聊天草稿（与在附件面板选择文件共用校验和上传链路），不会自动发送；没有 API Key 时会切到「数据管理」引导填写
 - 导出历史 / 下载文件保存到系统 `下载/DeepSeek CE`
+- 扫码同步：设置 → 数据管理 → 扫码同步；支持 WLAN/LAN、USB 网络共享、VPN 等任意互通网络（IPv4 或主机名）；被扫码端可列出多个本机地址并切换二维码，扫码端支持相机实时扫码、从相册选择二维码图片或手动输入地址；双向合并会话与本地附件，保留较新会话内容和较新置顶状态，不包含 API Key / 设置
+- 相机权限仅在实时扫码时申请，并且只对本应用页面授权；从相册选图使用系统照片选择器，不需要相机权限
 - 返回键优先关闭弹窗/侧栏，再返回应用
 - 左边缘右滑打开侧栏，侧栏打开时左滑关闭
 - 消息内链接在应用内 WebView 打开
@@ -156,6 +165,8 @@ Android 端说明：
 
 Android 数据在应用私有目录：Keystore 加密的 API Key / 平台 Token 存 SharedPreferences，聊天记录在 WebView 的 IndexedDB / localStorage。卸载应用会一并清除。
 
+扫码同步临时文件在 Windows 为 `data/lan-sync-tmp`、Android 为应用缓存目录的 `lan-sync`，同步结束或下次启动时清理；同步包不包含 API Key、平台 Token 与界面设置。
+
 覆盖安装不会删除该目录；只有卸载时明确选择删除聊天记录并输入确认短语才会删除。
 
 ## 平台登录
@@ -167,11 +178,13 @@ Android 数据在应用私有目录：Keystore 加密的 API Key / 平台 Token 
 
 ## 当前限制
 
-- 部分输入法在 WebView2 的受控 `textarea` 中可能无法输入，暂时等待 WebView2/输入法侧修复
+- 聊天输入框已改为非受控实现并处理 IME 组合输入（组合中 Enter 不发送，提交后才发送），Windows 拖动/缩放后会恢复 WebView 焦点；已在 Windows WebView2（真实 IME 组合事件）与 Android 实测，若个别输入法仍有异常请反馈输入法名称与系统版本
+- 扫码同步当前支持 IPv4 地址与主机名，暂不支持 IPv6-only 网络；需要两端能互相访问。纯 USB 数据线请使用 USB 网络共享或 adb 端口转发（`adb forward` / `adb reverse`）；VPN 场景可在主机页选择对方可达的地址，或手动填写 VPN 主机名
+- 同步包上限 512MB，只包含聊天记录和本地附件，不包含 API Key、平台 Token、设置；删除不会同步（不会删除另一端的数据）；同一会话按更新时间取较新版本（不做分支级合并），置顶状态按置顶修改时间取较新；附件按本地 ID 复用
 - 应用内链接使用 WebView2 打开，不调用系统浏览器
 - 最小窗口 303×554，低于该尺寸 Windows 分屏可能裁切
 - 安装包使用自签名证书，其他电脑首次运行可能提示未知发布者
-- Android 端仅实现 WebView 宿主、账户、API Key、语音输入、拍照/相册/文件、外部分享接收、会话置顶、下载与基础返回手势；没有 Windows 托盘、自定义无边框窗口等桌面特性
+- Android 端仅实现 WebView 宿主、账户、API Key、语音输入、拍照/相册/文件、外部分享接收、会话置顶、扫码同步、下载与基础返回手势；没有 Windows 托盘、自定义无边框窗口等桌面特性
 - 会话置顶目前支持单条操作；官方 App 的多选批量置顶/删除尚未实现
 - 官方 App 的实时语音通话、消息长按菜单（赞/踩/分享/反馈）、原生 TTS、启动器快捷方式等能力尚未实现
 

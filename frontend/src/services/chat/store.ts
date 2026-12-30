@@ -501,7 +501,7 @@ export const setSessionPinned = (id: string, pinned: boolean) => {
     return
   }
   if (getSession(id)) {
-    updateSession(id, (session) => ({ ...session, pinned }))
+    updateSession(id, (session) => ({ ...session, pinned, pinnedAt: Date.now() }))
     persist(id)
   } else {
     set((state) => ({
@@ -512,6 +512,26 @@ export const setSessionPinned = (id: string, pinned: boolean) => {
       ),
     }))
     void db.setSessionPinned(id, pinned).catch(db.reportStorageError('pin session'))
+  }
+}
+
+/** 局域网同步合并完成后重新读取列表；清空详情缓存，避免当前会话显示旧内容。 */
+export const refreshSessionsFromStorage = async () => {
+  if (get().importingHistory) {
+    return
+  }
+  const summaries = await db.loadSessionSummaries()
+  sessionLoads.clear()
+  set({
+    ready: true,
+    sessions: sortSessions(summaries),
+    sessionCache: {},
+    sessionLoadErrors: {},
+    sessionSaveErrors: {},
+  })
+  const activeId = get().activeId
+  if (activeId !== null) {
+    await ensureSessionLoaded(activeId)
   }
 }
 

@@ -114,6 +114,8 @@ export type Session = {
   updatedAt: number
   /** 置顶到侧栏最上方；旧记录缺少此字段时视为未置顶 */
   pinned?: boolean
+  /** 置顶/取消置顶的最后修改时间；跨设备同步时据此选择较新的置顶状态 */
+  pinnedAt?: number
   /** 包含所有分支的消息，按创建顺序存储。 */
   messages: Message[]
   /** undefined 表示线性消息列表；null 表示空会话。 */
